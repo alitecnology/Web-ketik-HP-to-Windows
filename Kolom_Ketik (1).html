@@ -1,0 +1,2303 @@
+<!DOCTYPE html>
+<html lang="id" class="dark scroll-smooth">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HYPERION // Terminal Ultimate Plasma</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Orbitron:wght@500;700;800;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.4/peerjs.min.js"></script>
+<script>
+tailwind.config = {
+  darkMode: 'class',
+  theme: { extend: {
+    fontFamily: { display: ['"Orbitron"','sans-serif'], sans: ['"Rajdhani"','sans-serif'], mono: ['"JetBrains Mono"','monospace'] },
+    colors: { accent: 'var(--accent)' }
+  } }
+}
+</script>
+<style>
+:root{--voice:#22ff88;--voice-soft:#bbf7d0;--voice-rgb:34,255,136;--voice2-rgb:59,130,246;--lay-bg:#02050c;--lay-edge:rgba(0,243,255,.45);--lay-dot:#4ade80;--lay-cap:rgba(2,5,12,.74);--lay-btn:rgba(2,5,12,.72);--warn:#fbbf24;--warn-bg:rgba(40,28,4,.92);--accent:#00f3ff;--accent-rgb:0,243,255;--accent-glow:rgba(0,243,255,.4);--bg-void:#02050c;--panel-bg:rgba(6,12,26,.88)}
+body{background-color:var(--bg-void);color:#e2e8f0;font-family:'Rajdhani',sans-serif;overflow-x:hidden;min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:30px 30px 84px;box-sizing:border-box}
+.chamfer-box{clip-path:polygon(14px 0,calc(100% - 14px) 0,100% 14px,100% calc(100% - 14px),calc(100% - 14px) 100%,14px 100%,0 calc(100% - 14px),0 14px)}
+.chamfer-sm{clip-path:polygon(8px 0,calc(100% - 8px) 0,100% 8px,100% calc(100% - 8px),calc(100% - 8px) 100%,8px 100%,0 calc(100% - 8px),0 8px)}
+.holo-panel{background:var(--panel-bg);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(var(--accent-rgb),.3);box-shadow:0 20px 60px rgba(0,0,0,.8),inset 0 0 35px rgba(var(--accent-rgb),.05);transition:border-color .25s ease}
+.holo-panel:focus-within{border-color:rgba(var(--accent-rgb),.8);box-shadow:0 20px 60px rgba(0,0,0,.8)}
+.scanlines{background:linear-gradient(to bottom,rgba(255,255,255,0),rgba(255,255,255,0) 50%,rgba(0,0,0,.25) 50%,rgba(0,0,0,.25));background-size:100% 4px}
+.cyber-grid{background-size:48px 48px;background-image:linear-gradient(to right,rgba(var(--accent-rgb),.06) 1px,transparent 1px),linear-gradient(to bottom,rgba(var(--accent-rgb),.06) 1px,transparent 1px)}
+.neon-text{color:var(--accent);text-shadow:0 0 20px var(--accent-glow)}
+.tv{position:relative;overflow:hidden;padding:12px 14px;margin:0 -14px}
+.tv::before{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:repeating-linear-gradient(0deg,#0000 0 2px,#00000075 2px 3px)}
+.tv::after{content:"";position:absolute;left:0;right:0;top:-60px;height:60px;z-index:2;pointer-events:none;background:linear-gradient(#0000,#ffffff14,#0000);animation:roll 4.5s linear infinite}
+h1.gl{position:relative;font:800 clamp(17px,4.6vw,28px)/1.35 ui-monospace,"SF Mono",Consolas,"Courier New",monospace;letter-spacing:-.02em;color:#f2f6ff;text-shadow:-2px 0 #ff2bd6,2px 0 #00e5ff,0 0 16px #ffffff2e;animation:jit 6.5s steps(1) infinite,flick 5s steps(1) infinite,rgb 2.2s steps(1) infinite}
+.gl::before,.gl::after{content:attr(data-text);position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;text-shadow:none;clip-path:inset(0 0 100% 0)}
+.gl::before{color:#ff2bd6;animation:g1 3.2s steps(1) infinite}.gl::after{color:#00e5ff;animation:g2 2.7s steps(1) infinite}
+.cur{margin-left:2px;animation:blink 1s steps(1) infinite}
+@keyframes roll{to{transform:translateY(300px)}} @keyframes blink{50%{opacity:0}}
+@keyframes jit{0%,68%,100%{transform:none;filter:none}69%{transform:translate(4px,-1px) skewX(-10deg)}70%{transform:translate(-5px,1px) skewX(8deg)}71%{transform:translate(3px,0) skewX(-4deg)}72%{transform:none}84%{transform:translate(-3px,0) scaleY(1.07)}85%{transform:translate(6px,1px) skewX(12deg) scaleY(.93)}86%{transform:translate(-2px,0)}87%{transform:none}95%{transform:scaleY(.6) translateY(6px);filter:brightness(2)}96%{transform:scaleY(.07) translateY(12px);filter:brightness(3)}97%{transform:scaleY(1.05);filter:brightness(1.5)}98%{transform:none;filter:none}}
+@keyframes flick{0%,52%,100%{opacity:1}53%{opacity:.5}54%{opacity:1}55%{opacity:.3}56%{opacity:.9}57%{opacity:1}78%{opacity:.6}79%{opacity:1}}
+@keyframes rgb{0%,100%{text-shadow:-2px 0 #ff2bd6,2px 0 #00e5ff,0 0 16px #ffffff2e}30%{text-shadow:-3px 0 #ff2bd6,3px 0 #00e5ff,0 0 16px #ffffff2e}52%{text-shadow:3px 0 #ff2bd6,-3px 0 #00e5ff,0 0 20px #ffffff40}64%{text-shadow:-1px 0 #ff2bd6,1px 0 #00e5ff,0 0 16px #ffffff2e}82%{text-shadow:-4px 0 #ff2bd6,4px 0 #00e5ff,0 0 20px #ffffff40}}
+@keyframes g1{0%,80%,100%{clip-path:inset(0 0 100% 0);transform:none}81%{clip-path:inset(8% 0 62% 0);transform:translate(-9px,0)}83%{clip-path:inset(52% 0 22% 0);transform:translate(7px,0)}85%{clip-path:inset(28% 0 46% 0);transform:translate(-5px,0)}87%{clip-path:inset(74% 0 4% 0);transform:translate(10px,0)}89%{clip-path:inset(0 0 100% 0)}93%{clip-path:inset(40% 0 40% 0);transform:translate(8px,0)}94%{clip-path:inset(0 0 100% 0)}}
+@keyframes g2{0%,76%,100%{clip-path:inset(0 0 100% 0);transform:none}77%{clip-path:inset(40% 0 38% 0);transform:translate(9px,0)}79%{clip-path:inset(4% 0 80% 0);transform:translate(-7px,0)}82%{clip-path:inset(62% 0 14% 0);transform:translate(6px,0)}84%{clip-path:inset(18% 0 58% 0);transform:translate(-10px,0)}86%{clip-path:inset(0 0 100% 0)}91%{clip-path:inset(20% 0 60% 0);transform:translate(-8px,0)}92%{clip-path:inset(0 0 100% 0)}}
+svg.i{width:1.35rem;height:1.35rem;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.bolt-logo{background:transparent;border:none;outline:none;padding:4px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#94a3b8;transition:all .25s ease}
+.bolt-logo:hover{color:#00f3ff;transform:scale(1.15) rotate(10deg);filter:drop-shadow(0 0 12px #00f3ff)}
+.plasma-container{display:none;align-items:center;flex:1;min-width:0;height:36px}
+.plasma-container.active{display:flex;overflow:hidden}
+.input-stage{position:relative;width:100%;margin-bottom:8px}
+.editor{display:block;width:100%;border:none;outline:none;font-family:'Rajdhani',sans-serif;font-size:17px;font-weight:500;line-height:1.6;letter-spacing:.02em;color:#f1f5f9;background:transparent;min-height:calc(1.6em + 16px);max-height:220px;overflow-y:auto;padding:8px;margin:0;box-sizing:border-box;white-space:pre-wrap;overflow-wrap:break-word;word-break:normal;caret-color:transparent;position:relative;z-index:2;-webkit-tap-highlight-color:transparent}
+.ph{display:none;position:absolute;left:8px;right:8px;top:8px;z-index:1;font-family:'Rajdhani',sans-serif;font-size:17px;font-weight:500;line-height:1.6;letter-spacing:.02em;color:#64748b;font-style:italic;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
+.ph.show{display:block}
+#starCursor{position:absolute;width:20px;height:20px;pointer-events:none;z-index:5;color:#00f3ff;filter:drop-shadow(0 0 10px #00f3ff) drop-shadow(0 0 20px #ff2bd6) drop-shadow(0 0 30px #fff);left:0;top:0;transition:opacity .15s ease;animation:mlbb-star-spin 1.2s infinite linear;opacity:0}
+@keyframes mlbb-star-spin{0%{transform:rotate(0);filter:hue-rotate(0)}100%{transform:rotate(360deg);filter:hue-rotate(360deg)}}
+.fx-mini{position:absolute;width:10px;height:10px;pointer-events:none;z-index:1;background:var(--c,#00f3ff);clip-path:polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);opacity:0;animation:fx-sprinkle 1.2s forwards ease-out}
+@keyframes fx-sprinkle{0%{opacity:.85;transform:translate(-50%,-50%) rotate(0)}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) rotate(var(--rot)) scale(.6)}}
+.toolbar{display:flex;justify-content:flex-start;align-items:center;border-top:1px solid rgba(255,255,255,.08);padding-top:10px}
+.mfa-float{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:60;pointer-events:none;margin:0;padding:6px 14px}
+.mfa-float .tv{margin:0;padding:6px 14px}
+h1.gl.mfa{font-size:clamp(16px,4.2vw,22px);letter-spacing:.12em;margin:0}
+.link-chip{display:flex;align-items:center;gap:8px;background:transparent;border:none;outline:none;padding:4px 2px;cursor:pointer;color:#94a3b8;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.08em;transition:color .25s ease;-webkit-tap-highlight-color:transparent}
+.link-chip svg.i{width:1.1rem;height:1.1rem}
+.coderow{display:flex;flex-direction:column;gap:8px;border-bottom:1px solid rgba(255,255,255,.08);padding:0 0 10px;margin-bottom:8px}
+.coderow[hidden]{display:none}
+.cr1{display:flex;align-items:center;gap:8px}
+.coderow #codeIn{flex:1;min-width:0;background:rgba(255,255,255,.04);border:1px solid rgba(var(--accent-rgb),.3);border-radius:4px;color:#f1f5f9;font:700 22px 'JetBrains Mono',monospace;letter-spacing:.45em;text-align:center;padding:8px 10px;outline:none}
+.coderow #codeIn:focus{border-color:rgba(var(--accent-rgb),.8)}
+.coderow button{background:transparent;border:1px solid rgba(var(--accent-rgb),.3);color:var(--accent);border-radius:4px;padding:10px 12px;cursor:pointer;display:flex;align-items:center;gap:6px;font:600 12px 'JetBrains Mono',monospace;letter-spacing:.08em}
+.codemsg{font:500 12px/1.4 'JetBrains Mono',monospace;color:#94a3b8;min-height:16px}
+.scanbox{border:1px solid rgba(var(--accent-rgb),.5);border-radius:6px;overflow:hidden;background:#000}
+.scanbox[hidden]{display:none}
+.scanbox video{display:block;width:100%;max-height:260px;object-fit:cover}
+.bolt-logo.danger:hover{color:#ff4d6d;filter:drop-shadow(0 0 12px #ff4d6d)}
+.pclist:empty{display:none}
+.pcrow{display:flex;align-items:center;gap:10px;padding:5px 0;font:600 13px 'JetBrains Mono',monospace;color:#e2e8f0;cursor:pointer}
+.pcrow input{accent-color:var(--accent);width:18px;height:18px;flex:none}
+.pcn{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pcs{font-size:10px;letter-spacing:.06em;text-align:right}
+.coderow .pcx{padding:0 9px;font-size:18px;line-height:1.4}
+.mfa-float{pointer-events:auto;-webkit-tap-highlight-color:transparent;user-select:none}
+.dl{position:fixed;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:70;background:none;border:none;color:#94a3b8;padding:8px;opacity:0;pointer-events:none;transition:opacity .2s}
+.dl.show{opacity:.85;pointer-events:auto}
+.vrow{display:flex;gap:6px}.vrow[hidden]{display:none}.vrow input{flex:1;min-width:0;background:rgba(255,255,255,.04);border:1px solid rgba(var(--accent-rgb),.3);border-radius:4px;color:#f1f5f9;font:500 13px 'JetBrains Mono',monospace;padding:8px 10px;outline:none}
+.connpanel .coderow{border-bottom:none;border-top:1px solid rgba(255,255,255,.08);padding:10px 0 0;margin:8px 0 0}.connpanel .coderow[hidden]{display:none}
+
+/* tombol PC di atas */
+.pcbar{display:flex;gap:8px;width:100%;overflow-x:auto;padding:2px 2px 10px;scrollbar-width:none}
+.pcbar::-webkit-scrollbar{display:none}.pcbar:empty{display:none}
+.pc{flex:1 0 136px;max-width:230px;text-align:left;background:rgba(6,12,26,.88);border:1px solid rgba(255,255,255,.12);color:#94a3b8;padding:8px 10px 9px;cursor:pointer;display:flex;flex-direction:column;gap:5px;position:relative;transition:border-color .25s,color .25s,box-shadow .25s,transform .15s;-webkit-tap-highlight-color:transparent;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)}
+.pc:active{transform:scale(.96)}
+.pc.w{border-color:rgba(var(--accent-rgb),.75);color:#e2e8f0;box-shadow:inset 0 0 20px rgba(var(--accent-rgb),.14)}
+.pc .h{display:flex;align-items:center;gap:6px;font:700 12px 'JetBrains Mono',monospace}
+.pc .n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pc svg.i{width:1rem;height:1rem}.pc .ck{opacity:0}.pc.w .ck{opacity:1;color:var(--accent)}
+.pc .d{width:7px;height:7px;border-radius:50%;background:#64748b;flex:none}
+.pc.on .d{background:#4ade80;box-shadow:0 0 8px #4ade80;animation:pdot 1.6s ease-in-out infinite}
+.pc .t{font:500 12px/1.35 'JetBrains Mono',monospace;color:#cbd5e1;max-height:5.4em;min-height:1.35em;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;white-space:pre-wrap;word-break:break-all}
+.pc .t:empty::before{content:attr(data-e);color:#475569;font-style:italic}
+.pc.all .t{display:none}
+.pc .s{font:600 9px 'JetBrains Mono',monospace;letter-spacing:.06em}
+.pc .t.fl{animation:tflash .7s}
+.pc.foc::after{content:"";position:absolute;left:8px;right:8px;bottom:0;height:2px;background:var(--accent);box-shadow:0 0 8px var(--accent)}
+@keyframes pdot{50%{opacity:.35}}@keyframes tflash{0%{background:rgba(var(--accent-rgb),.4)}100%{background:transparent}}
+/* kolom ketik hidup */
+@property --ang{syntax:'<angle>';inherits:false;initial-value:0deg}
+.alive{position:relative;width:100%;animation:bob 6s ease-in-out infinite;filter:drop-shadow(0 0 10px rgba(var(--accent-rgb),.3));transition:filter .3s}
+.alive.hot{filter:drop-shadow(0 0 18px rgba(var(--accent-rgb),.75)) drop-shadow(0 0 28px rgba(255,43,214,.35))}
+.alive.mic{filter:drop-shadow(0 0 20px rgba(255,43,214,.7))}
+@keyframes bob{50%{transform:translateY(-4px)}}
+.ai-input-container{position:relative}
+.ai-input-container::before{content:"";position:absolute;inset:0;padding:2px;z-index:1;pointer-events:none;background:conic-gradient(from var(--ang),transparent 0 50%,rgba(var(--accent-rgb),.95) 72%,#ff2bd6 88%,transparent);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spin 4s linear infinite}
+.ai-input-container::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(circle at 15% 0,rgba(var(--accent-rgb),.12),transparent 55%),radial-gradient(circle at 85% 100%,rgba(255,43,214,.1),transparent 50%);animation:drift 7s ease-in-out infinite alternate}
+.alive.mic .ai-input-container::before{animation-duration:1.4s}
+@keyframes spin{to{--ang:360deg}}@keyframes drift{to{filter:hue-rotate(70deg);opacity:.55}}
+#boltBtn{margin-left:auto}
+.toolbar #boltBtn{margin-left:0}
+#modeBtn{margin-left:auto;flex:0 1 auto;min-width:0}
+.modechip{font:600 10px/1 'JetBrains Mono',monospace;letter-spacing:.06em;color:#94a3b8;background:transparent;border:1px solid rgba(148,163,184,.35);padding:5px 7px;cursor:pointer;white-space:nowrap;-webkit-tap-highlight-color:transparent;transition:color .25s,border-color .25s}
+.modechip:hover{color:#00f3ff;border-color:#00f3ff}
+.modechip.on{color:var(--voice);border-color:var(--voice)}
+.modechip.busy{animation:chipbusy 1s ease-in-out infinite}
+@keyframes chipbusy{50%{opacity:.45}}
+@media (max-width:420px){.modechip{font-size:9px;letter-spacing:.02em;padding:5px 5px}}
+.mfa-float{animation:bob 5s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.alive,.mfa-float,.ai-input-container::before,.ai-input-container::after{animation:none}}
+.voicemsg{position:fixed;left:50%;bottom:22px;transform:translate(-50%,12px);max-width:90vw;padding:9px 16px;border:1px solid var(--warn);background:var(--warn-bg);color:var(--warn);font:600 14px 'Rajdhani',sans-serif;letter-spacing:.04em;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:60;box-shadow:0 0 18px rgba(251,191,36,.25)}
+.voicemsg.show{opacity:1;transform:translate(-50%,0)}
+
+/* ===== LAYAR PC (hanya melihat): dinding layar + kolom ketik mengambang di bawah tengah ===== */
+.layrow{margin:0 0 0 auto;order:1}
+.link-chip.layon{color:var(--accent)}
+.link-chip.laywait{color:var(--warn)}
+.laywall{display:none;width:100%;margin:0 0 8px;gap:8px;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:repeat(var(--rows,1),minmax(0,1fr))}
+body.lay-on .laywall{display:grid}
+.laytile{position:relative;min-width:0;min-height:0;background:var(--lay-bg);border:1px solid var(--lay-edge);overflow:hidden;cursor:pointer;box-shadow:0 0 14px rgba(var(--accent-rgb),.18)}
+.laytile video{display:block;width:100%;height:100%;object-fit:contain;background:#000}
+.laytile .lc{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:5px;padding:3px 7px;background:var(--lay-cap);color:#e2e8f0;font:700 10px 'JetBrains Mono',monospace}
+.laytile .lc i{width:6px;height:6px;border-radius:50%;background:var(--lay-dot);box-shadow:0 0 6px var(--lay-dot)}
+.laytools{display:none}
+.laytile.big{position:fixed;inset:0;z-index:50;flex:none;width:100vw;height:100vh;height:100dvh;aspect-ratio:auto;border:none;box-shadow:none;cursor:default}
+.laytile.big .lc{top:calc(10px + env(safe-area-inset-top,0px));bottom:auto;left:8px;right:auto;border-radius:3px;font-size:12px;padding:4px 9px}
+.laytile.big .laytools{display:flex;position:absolute;top:calc(8px + env(safe-area-inset-top,0px));right:8px;gap:8px;z-index:2}
+.laytools button{width:40px;height:40px;background:var(--lay-btn);border:1px solid var(--lay-edge);color:#e2e8f0;font:700 20px/1 'JetBrains Mono',monospace;cursor:pointer}
+body.lay-big{overflow:hidden}
+body.lay-big .mfa-float{display:none}
+body.lay-big .alive{position:fixed;left:0;right:0;margin:0 auto;bottom:calc(10px + var(--kb,0px) + env(safe-area-inset-bottom,0px));width:min(94vw,720px);z-index:80}
+
+/* ===== RAPI: satu layar penuh, tidak perlu geser. Isi bagian tengah (layar PC) menyesuaikan sisa ruang. ===== */
+html{height:100%}
+body{height:100vh;height:100dvh;min-height:0;overflow:hidden;justify-content:flex-start;padding:8px 0 calc(66px + env(safe-area-inset-bottom,0px))}
+#page{flex:1 1 0;min-height:0;width:100%;padding:0 18px;overflow-x:hidden;overflow-y:auto;scrollbar-width:none}
+#page::-webkit-scrollbar{display:none}
+#page>*{flex:none}
+#page>:first-child{margin-top:auto}
+#page>.laywall{flex:1 1 0;min-height:110px}
+#head{margin-bottom:8px!important}
+#head>*{margin-top:4px!important}
+#head>:first-child{margin-top:0!important}
+#head .chamfer-sm{padding:2px 10px;font-size:10px}
+#head .tv{padding:4px 14px}
+#head h1.gl{font-size:clamp(15px,4.2vw,24px)}
+@media (max-height:640px){#head .chamfer-sm{display:none}}
+.connpanel.holo-panel{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;padding:7px 12px;margin-bottom:8px}
+.connpanel .coderow{order:3;flex:0 0 100%}
+.pcbar{padding:2px 2px 6px}
+.editor{max-height:min(220px,24vh)}
+
+/* ===== SUARA: hijau saja (tidak pink) ===== */
+@keyframes mic-star-spin{to{transform:rotate(360deg)}}
+@keyframes mic-drift{to{opacity:.55}}
+.alive.mic{filter:drop-shadow(0 0 20px rgba(var(--voice-rgb),.7)) drop-shadow(0 0 32px rgba(var(--voice2-rgb),.35))}
+.alive.mic.hot{filter:drop-shadow(0 0 18px rgba(var(--voice-rgb),.8)) drop-shadow(0 0 30px rgba(var(--voice2-rgb),.5))}
+.alive.mic .ai-input-container::before{background:conic-gradient(from var(--ang),transparent 0 50%,rgba(var(--voice-rgb),.95) 66%,rgba(var(--voice2-rgb),.95) 90%,transparent)}
+.alive.mic .ai-input-container::after{background:radial-gradient(circle at 15% 0,rgba(var(--voice-rgb),.14),transparent 55%),radial-gradient(circle at 85% 100%,rgba(var(--voice2-rgb),.14),transparent 50%);animation:mic-drift 7s ease-in-out infinite alternate}
+.alive.mic #starCursor{color:var(--voice);filter:drop-shadow(0 0 10px var(--voice)) drop-shadow(0 0 20px rgba(var(--voice-rgb),.8)) drop-shadow(0 0 30px #fff);animation:mic-star-spin 1.2s infinite linear}
+
+/* ===== PERBAIKAN: baris kode / QR / SANDI tidak boleh lebih lebar dari panel ===== */
+.connpanel{min-width:0;max-width:100%;box-sizing:border-box}
+.connpanel .coderow{min-width:0;max-width:100%;width:100%;box-sizing:border-box;overflow:hidden}
+.coderow>*{min-width:0;max-width:100%}
+.cr1{display:flex;flex-wrap:nowrap;align-items:stretch;gap:8px;width:100%;min-width:0}
+.coderow #codeIn{flex:1 1 0;width:0;min-width:0;height:44px;box-sizing:border-box;font-size:20px;letter-spacing:.3em;padding:0 6px 0 calc(6px + .3em);text-indent:0}
+.coderow #codeIn::placeholder{letter-spacing:.3em;color:#475569}
+.coderow .cr1 button{flex:0 0 auto;height:44px;box-sizing:border-box;padding:0 10px;gap:5px;font-size:11px;justify-content:center;white-space:nowrap}
+.coderow .cr1 button svg.i{width:1.15rem;height:1.15rem;flex:none}
+.codemsg{overflow-wrap:anywhere;word-break:normal}
+@media (max-width:340px){.coderow .cr1 button{padding:0 9px;font-size:0}.coderow .cr1 button svg.i{width:1.3rem;height:1.3rem}}
+
+/* ===== RAPIKAN v2: panel atas satu baris, tombol PC ringkas, kolom ketik selalu terlihat ===== */
+.connpanel.holo-panel{gap:2px 10px;padding:6px 12px}
+.connpanel .link-chip{min-width:0;font-size:10px;letter-spacing:.04em;flex:0 1 auto}
+.connpanel .link-chip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.connpanel .layrow{min-width:0;flex:0 1 auto;margin-left:auto}
+.coderow{gap:6px}
+.coderow #codeIn,.coderow .cr1 button{height:40px}
+.vrow{position:relative}
+.vrow #vUser{height:36px;font-size:12px}
+.vrow #vPass{position:absolute;right:0;top:0;width:1px;height:1px;opacity:0;pointer-events:none;padding:0;border:0}
+.codemsg{font-size:11px;min-height:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pcbar{scroll-snap-type:x proximity;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 22px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 22px),transparent);padding-right:22px;gap:6px}
+.pcbar>.pc{scroll-snap-align:start;flex:0 0 150px;padding:6px 9px 7px;gap:3px}
+.pc.all{justify-content:center}
+body.lay-on .pc .t{max-height:1.35em;white-space:nowrap;text-overflow:ellipsis}
+body.lay-on .laywall{min-height:84px;margin-bottom:6px}
+.laytile{clip-path:polygon(7px 0,100% 0,100% calc(100% - 7px),calc(100% - 7px) 100%,0 100%,0 7px)}
+#page>.alive{position:sticky;bottom:0;z-index:5;flex:none}
+
+/* header panel: dua tombol status selalu satu baris */
+.connpanel .link-chip{gap:5px;letter-spacing:.02em}
+.connpanel .link-chip svg.i{width:1rem;height:1rem;flex:none}
+.connpanel #linkBtn{flex:0 1 auto}
+.connpanel .layrow{flex:1 1 0;display:flex;justify-content:flex-end;margin-left:0}
+.connpanel #layBtn{max-width:100%}
+.connpanel .link-chip{letter-spacing:0}
+
+/* ===== TANGKAP LAYAR PC: simpan gambar PNG ukuran asli (tanpa dikecilkan) ===== */
+.laytile .snap{position:absolute;right:5px;top:5px;width:30px;height:30px;display:grid;place-items:center;padding:0;background:var(--lay-btn);border:1px solid var(--lay-edge);color:var(--accent);cursor:pointer;z-index:2;opacity:.9;-webkit-tap-highlight-color:transparent}
+.laytile .snap svg.i{width:1.05rem;height:1.05rem}
+.laytile.big .snap{display:none}
+.laytools button{display:grid;place-items:center;padding:0}
+.laytools button svg.i{width:1.2rem;height:1.2rem}
+.laytools button.sn{color:var(--accent)}
+.laytile video{image-rendering:auto;-webkit-user-drag:none}
+.laytile::after{content:"";position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+.laytile.flash::after{animation:snapfl .35s ease-out}
+@keyframes snapfl{0%{opacity:.75}100%{opacity:0}}
+body.lay-big #page>.alive{position:fixed;left:0;right:0;margin:0 auto;bottom:calc(10px + var(--kb,0px) + env(safe-area-inset-bottom,0px));width:min(94vw,720px);z-index:80}
+body.lay-big .voicemsg{z-index:90;bottom:calc(150px + var(--kb,0px) + env(safe-area-inset-bottom,0px))}
+
+/* ===== MENGAMBANG: tombol kamera + kolom ketik yang bisa dikecilkan jadi bintang ===== */
+.alive .dock{position:absolute;right:2px;bottom:100%;margin-bottom:26px;display:flex;gap:2px;width:max-content;z-index:6;pointer-events:none}
+.fb{pointer-events:auto;width:38px;height:38px;display:grid;place-items:center;padding:0;background:transparent;border:none;outline:none;color:#000;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.fb svg.i{width:27px;height:27px;fill:none;stroke:#000;stroke-width:1.15;filter:drop-shadow(0 0 1px rgba(255,255,255,.95)) drop-shadow(0 0 2px rgba(255,255,255,.5))}
+.snapf,.starf{display:none}
+body.lay-on .snapf{display:grid}
+.alive.mini .starf{display:grid}
+.minibtn{position:absolute;top:5px;right:7px;z-index:4;width:28px;height:28px;display:grid;place-items:center;padding:0;background:transparent;border:none;outline:none;color:#94a3b8;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.minibtn svg.i{width:1rem;height:1rem;stroke-width:1.3}
+.ai-input-container .editor{padding-right:34px}
+.ai-input-container .ph{right:34px}
+.alive.mini{animation:none;filter:none}
+.alive.mini .ai-input-container{position:absolute;right:0;bottom:0;width:min(94vw,720px);height:1px;max-height:1px;padding:0;overflow:hidden;opacity:0;pointer-events:none;box-shadow:none;border:0}
+#page>.alive.mini{height:0;min-height:0}
+body.lay-big #page>.alive.mini{left:auto;right:10px;margin:0;width:0;height:0}
+@keyframes starp{50%{opacity:.35}}
+.alive.mini.mic .starf svg{animation:starp 1.1s ease-in-out infinite}
+
+/* ===== v3: kamera di pojok kanan atas HP; bintang kecilkan = bintang kursor, berkeliling layar ===== */
+.fb.snapf{position:fixed;top:calc(6px + env(safe-area-inset-top,0px));right:6px;z-index:95;margin:0}
+.laytile.big .laytools{right:50px}
+.minibtn{width:34px;height:34px;top:3px;right:5px}
+.minibtn .stc{display:grid;place-items:center;color:#00f3ff;filter:drop-shadow(0 0 10px #00f3ff) drop-shadow(0 0 20px #ff2bd6) drop-shadow(0 0 30px #fff);animation:mlbb-star-spin 1.2s infinite linear}
+.roam{position:fixed;inset:0;z-index:100;pointer-events:none;display:none;overflow:hidden}
+.roam.on{display:block}
+.rhit{position:absolute;left:0;top:0;width:76px;height:76px;margin:-38px 0 0 -38px;display:grid;place-items:center;pointer-events:auto;touch-action:manipulation;cursor:pointer;will-change:transform;-webkit-tap-highlight-color:transparent}
+.rs{display:block;width:20px;height:20px;color:#00f3ff;filter:drop-shadow(0 0 10px #00f3ff) drop-shadow(0 0 20px #ff2bd6) drop-shadow(0 0 30px #fff);animation:mlbb-star-spin 1.2s infinite linear;pointer-events:none}
+.roam.mic .rs{color:var(--voice);filter:drop-shadow(0 0 10px var(--voice)) drop-shadow(0 0 20px rgba(var(--voice-rgb),.8)) drop-shadow(0 0 30px #fff);animation:mic-star-spin 1.2s infinite linear}
+.rp{position:absolute;left:0;top:0;width:34px;height:34px;display:grid;place-items:center;pointer-events:auto;touch-action:manipulation;opacity:0;animation:fx-sprinkle 1.2s forwards ease-out}
+.rp i{display:block;width:10px;height:10px;background:var(--c,#00f3ff);clip-path:polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);pointer-events:none}
+</style>
+</head>
+<body>
+<canvas id="bg-starfield" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+<div class="fixed inset-0 cyber-grid pointer-events-none z-0"></div>
+<div class="fixed inset-0 scanlines pointer-events-none z-50 opacity-30"></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M14.5 1.5 10 8.5l3 1.2-5 6.3 2.8 1L7 22.5M13 9.7l4.2 2.6M9.8 12.4 6 13"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-qr" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3z"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h3M20 17v4"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3M14 9l2 2"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 11v6M14 11v6"/></symbol>
+  <symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></symbol>
+  <symbol id="i-cam" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+  <symbol id="i-star-line" viewBox="0 0 24 24"><path d="M12 2.6l3.08 6.2 6.82 1-4.95 4.8 1.18 6.8L12 18.2 5.87 21.4l1.18-6.8L2.1 9.8l6.82-1z"/></symbol>
+  <symbol id="i-mini" viewBox="0 0 24 24"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/></symbol>
+  <symbol id="i-pc" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1"/><path d="M8 20h8M12 16v4"/></symbol>
+  <symbol id="i-all" viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5-9-5zM3 13l9 5 9-5M3 17.5l9 5 9-5"/></symbol>
+  <symbol id="i-star-cursor" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></symbol>
+</svg>
+
+<div id="page" class="relative z-10 w-full max-w-3xl flex flex-col items-center">
+  <div id="head" class="mb-5 text-center space-y-2">
+    <div class="inline-flex items-center gap-2 px-3 py-1 rounded bg-white/5 border border-cyan-400/30 font-mono text-xs neon-text chamfer-sm">
+      <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
+      PENGETIKAN ANTAR PERANGKAT
+    </div>
+    <div class="tv">
+      <h1 class="gl" data-text="TERMINAL KODE ULTIMATE">KETIKAN <span class="neon-text">CERDAS</span><span class="cur">_</span></h1>
+    </div>
+  </div>
+
+  <div class="connpanel holo-panel chamfer-box w-full p-3 sm:p-4 mb-3">
+    <button type="button" id="linkBtn" class="link-chip" aria-label="Sambungan ke PC"><svg class="i"><use href="#i-link"/></svg><span id="linkTxt"></span></button>
+    <div id="codeRow" class="coderow" hidden>
+      <div id="pcList" class="pclist"></div>
+      <div class="cr1">
+        <input id="codeIn" type="text" inputmode="numeric" maxlength="6" autocomplete="off" spellcheck="false" aria-label="Kode 6 angka dari PC" placeholder="······">
+        <button type="button" id="scanBtn" aria-label="Pindai QR"><svg class="i"><use href="#i-qr"/></svg>QR</button>
+        <button type="button" id="pwBtn" aria-label="Pakai sandi tersimpan"><svg class="i"><use href="#i-key"/></svg>SANDI</button>
+      </div>
+      <form id="vForm" class="vrow" hidden autocomplete="on" onsubmit="return false"><input id="vUser" name="username" type="text" autocomplete="username" placeholder="Sandi tersimpan: ketuk di sini"><input id="vPass" name="password" type="password" autocomplete="current-password"></form>
+      <div id="codeMsg" class="codemsg">Tambah PC: pindai QR di layar PC (cukup sekali), atau ketik 6 angka.</div>
+      <div id="scanBox" class="scanbox" hidden><video id="cam" playsinline muted></video></div>
+    </div>
+    <div class="layrow"><button type="button" id="layBtn" class="link-chip" aria-pressed="false" aria-label="Lihat layar PC"><svg class="i"><use href="#i-pc"/></svg><span id="layTxt"></span></button></div>
+  </div>
+
+  <div id="pcBar" class="pcbar"></div>
+  <div id="layWall" class="laywall" aria-label="Layar PC"></div>
+  <div class="alive" id="alive">
+  <div class="ai-input-container holo-panel chamfer-box w-full p-4 sm:p-5 flex flex-col">
+    <button type="button" id="miniBtn" class="minibtn" aria-label="Kecilkan kolom ketik" title="Kecilkan"><span class="stc"><svg width="20" height="20"><use href="#i-star-cursor"/></svg></span></button>
+    <div class="input-stage" id="inputStage">
+      <div id="starCursor"><svg width="20" height="20"><use href="#i-star-cursor"/></svg></div>
+      <div id="phText" class="ph show">Ketik bebas atau klik logo petir untuk dikte suara di posisi kursor...</div>
+      <div id="promptInput" class="editor" contenteditable="plaintext-only" role="textbox" aria-multiline="true" aria-label="Kolom ketik" spellcheck="false" autocapitalize="sentences" enterkeyhint="enter"></div>
+    </div>
+
+    <div class="toolbar">
+      <div class="flex items-center gap-3 w-full">
+        <button type="button" id="clearBtn" class="bolt-logo danger" title="Hapus semua teks" aria-label="Hapus semua teks"><svg class="i"><use href="#i-trash"/></svg></button>
+        <div id="plasmaWave" class="plasma-container">
+          <canvas id="boltCanvas" width="140" height="36" style="width:100%;height:36px;display:block"></canvas>
+        </div>
+        <button type="button" id="modeBtn" class="modechip" aria-label="Mode suara"><span id="modeTxt">AUTO</span></button>
+        <button type="button" id="boltBtn" class="bolt-logo" title="Aktifkan Dikte Suara">
+          <svg class="i"><use href="#i-bolt"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+  </div>
+</div>
+
+<div id="voiceMsg" class="voicemsg" role="status" aria-live="polite"></div>
+<button type="button" id="snapF" class="fb snapf" aria-label="Tangkap layar PC (ukuran asli)" title="Tangkap layar PC"><svg class="i"><use href="#i-cam"/></svg></button>
+<div id="roam" class="roam" aria-hidden="true"><div id="roamStar" class="rhit"><span class="rs"><svg width="20" height="20"><use href="#i-star-cursor"/></svg></span></div></div>
+<button type="button" id="dlBtn" class="dl" tabindex="-1"><svg class="i"><use href="#i-dl"/></svg></button>
+<div class="mfa-float" aria-label="MFA">
+  <div class="tv"><h1 class="gl mfa" data-text="MFA">MFA</h1></div>
+</div>
+
+<script>
+const bgCanvas = document.getElementById('bg-starfield');
+const bgCtx = bgCanvas.getContext('2d');
+const bgStars = Array.from({ length: 140 }, () => ({ x: Math.random(), y: Math.random(), r: Math.random() * 2 + 0.3, s: Math.random() * 0.0006 + 0.0001 }));
+function resizeBg() { bgCanvas.width = window.innerWidth; bgCanvas.height = window.innerHeight; }
+window.addEventListener('resize', resizeBg);
+resizeBg();
+function renderBg() {
+  bgCtx.clearRect(0, 0, bgCanvas.width, bgCanvas.height);
+  bgCtx.fillStyle = 'rgba(0, 243, 255, 0.85)';
+  bgStars.forEach(st => {
+    st.y -= st.s;
+    if (st.y < 0) st.y = 1;
+    bgCtx.beginPath();
+    bgCtx.arc(st.x * bgCanvas.width, st.y * bgCanvas.height, st.r, 0, Math.PI * 2);
+    bgCtx.fill();
+  });
+  requestAnimationFrame(renderBg);
+}
+requestAnimationFrame(renderBg);
+
+const editor = document.getElementById('promptInput');
+const phText = document.getElementById('phText');
+const starCursor = document.getElementById('starCursor');
+const inputStage = document.getElementById('inputStage');
+const boltBtn = document.getElementById('boltBtn');
+const plasmaWave = document.getElementById('plasmaWave');
+const alive = document.getElementById('alive');
+
+let isTyping = false;
+let voiceOn = false;
+
+if (editor.contentEditable !== 'plaintext-only') {
+  editor.contentEditable = 'true';
+  editor.addEventListener('paste', (e) => {
+    e.preventDefault();
+    const t = (e.clipboardData || window.clipboardData).getData('text/plain');
+    document.execCommand('insertText', false, t);
+  });
+  editor.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') { e.preventDefault(); document.execCommand('insertText', false, '\n'); }
+  });
+}
+
+function showStar(on) { starCursor.style.opacity = on ? '1' : '0'; }
+function syncEmpty() { phText.classList.toggle('show', editor.textContent.length === 0); }
+
+let savedR = null;
+function rememberPoint(node, offset) {
+  try { const r = document.createRange(); r.setStart(node, offset); r.collapse(true); savedR = r; } catch (e) { }
+}
+function selInEditor() {
+  const sel = window.getSelection();
+  return (sel && sel.rangeCount > 0 && sel.focusNode && editor.contains(sel.focusNode)) ? sel : null;
+}
+function getPoint() {
+  if (document.activeElement === editor) {
+    const sel = selInEditor();
+    if (sel) return { node: sel.focusNode, offset: sel.focusOffset };
+  }
+  if (savedR && editor.contains(savedR.startContainer)) return { node: savedR.startContainer, offset: savedR.startOffset };
+  const sel = selInEditor();
+  if (sel) return { node: sel.focusNode, offset: sel.focusOffset };
+  return { node: editor, offset: editor.childNodes.length };
+}
+function pointRange() {
+  const p = getPoint();
+  const r = document.createRange();
+  try { r.setStart(p.node, p.offset); } catch (e) { r.selectNodeContents(editor); r.collapse(false); }
+  r.collapse(true);
+  return r;
+}
+function firstRect(range) {
+  const list = range.getClientRects();
+  for (let i = 0; i < list.length; i++) if (list[i].height > 0) return list[i];
+  return null;
+}
+function charRect(node, from, to) {
+  const r = document.createRange();
+  r.setStart(node, from); r.setEnd(node, to);
+  return firstRect(r);
+}
+
+function caretGeometry() {
+  const cs = getComputedStyle(editor);
+  const lineH = parseFloat(cs.lineHeight) || 27;
+  const er = editor.getBoundingClientRect();
+  const contentLeft = er.left + parseFloat(cs.paddingLeft);
+  const contentTop = er.top + parseFloat(cs.paddingTop) - editor.scrollTop;
+  const range = pointRange();
+  const direct = firstRect(range);
+  if (direct) return { x: direct.left, top: direct.top, h: direct.height };
+  const n = range.startContainer, o = range.startOffset;
+  if (n.nodeType === 3) {
+    if (o > 0) {
+      const ch = n.data.charAt(o - 1);
+      if (ch === '\n') {
+        let k = 0, i = o - 1;
+        while (i >= 0 && n.data.charAt(i) === '\n') { k++; i--; }
+        const prev = i >= 0 ? charRect(n, i, i + 1) : null;
+        return { x: contentLeft, top: (prev ? prev.top : contentTop) + k * lineH, h: prev ? prev.height : lineH };
+      }
+      const lr = charRect(n, o - 1, o);
+      if (lr) return { x: lr.right, top: lr.top, h: lr.height };
+    }
+    if (o < n.length) {
+      const lr = charRect(n, o, o + 1);
+      if (lr) return { x: lr.left, top: lr.top, h: lr.height };
+    }
+  }
+  return { x: contentLeft, top: contentTop, h: lineH };
+}
+
+let lastCx = null, lastCy = null, lastTrailAt = 0;
+let starRaf = 0, pendingTrail = false;
+const FX_COLORS = ['#ffffff', '#00f3ff', '#c4b5fd'];
+// ===== WARNA SUARA MENGALIR: satu putaran penuh 18 detik; merah > kuning > hijau > biru lalu kembali pelan-pelan (tanpa pink) =====
+const VF_PERIOD = 18000;        // makin besar makin pelan
+let vfT0 = 0, vfTimer = null;
+function hsl2rgb(h, s, l) {
+  const a = s * Math.min(l, 1 - l), f = (n) => { const k = (n + h / 30) % 12; return Math.round(255 * (l - a * Math.max(-1, Math.min(k - 3, 9 - k, 1)))); };
+  return [f(0), f(8), f(4)];
+}
+// ph = posisi putaran (0..1); gelombang halus 0..216 derajat: merah(0) - kuning(55) - hijau(120) - biru(216) - kembali
+function voiceCol(off, l) {
+  const ph = (((performance.now() - vfT0) % VF_PERIOD) / VF_PERIOD) + off;
+  return hsl2rgb(108 - 108 * Math.cos(ph * 2 * Math.PI), 1, l);
+}
+function voiceTick() {
+  const a = voiceCol(0, 0.58), b = voiceCol(0.12, 0.58), c = voiceCol(0, 0.82);
+  alive.style.setProperty('--voice-rgb', a.join(','));
+  alive.style.setProperty('--voice', 'rgb(' + a.join(',') + ')');
+  alive.style.setProperty('--voice2-rgb', b.join(','));
+  alive.style.setProperty('--voice-soft', 'rgb(' + c.join(',') + ')');
+  vfTimer = voiceOn ? setTimeout(voiceTick, 50) : null;
+}
+function voiceFlow(on) {
+  clearTimeout(vfTimer); vfTimer = null;
+  if (!on) return;
+  vfT0 = performance.now() - 0.732 * VF_PERIOD;   // mulai dari hijau, lalu kuning, merah, ... biru
+  voiceTick();
+}
+function spawnTrail(sx, sy, bx, by) {
+  const px = -by, py = bx;
+  for (let i = 0; i < 2; i++) {
+    const back = 14 + Math.random() * 30;
+    const side = (Math.random() - 0.5) * 18;
+    const el = document.createElement('div');
+    el.className = 'fx-mini';
+    el.style.left = (sx + (Math.random() - 0.5) * 4) + 'px';
+    el.style.top = (sy + (Math.random() - 0.5) * 4) + 'px';
+    el.style.setProperty('--dx', (bx * back + px * side) + 'px');
+    el.style.setProperty('--dy', (by * back + py * side) + 'px');
+    el.style.setProperty('--rot', ((Math.random() - 0.5) * 240) + 'deg');
+    el.style.setProperty('--c', voiceOn ? 'rgb(' + voiceCol(Math.random() * 0.12, 0.62).join(',') + ')' : FX_COLORS[Math.floor(Math.random() * FX_COLORS.length)]);
+    inputStage.appendChild(el);
+    setTimeout(() => el.remove(), 1200);
+  }
+}
+function placeStar(withTrail) {
+  const g = caretGeometry();
+  const sr = inputStage.getBoundingClientRect();
+  const er = editor.getBoundingClientRect();
+  const midAbs = g.top + g.h / 2;
+  const inView = midAbs >= er.top - 1 && midAbs <= er.bottom + 1;
+  const cx = g.x - sr.left;
+  const cy = midAbs - sr.top;
+  starCursor.style.visibility = inView ? 'visible' : 'hidden';
+  starCursor.style.left = (cx + 1) + 'px';
+  starCursor.style.top = (cy - 10) + 'px';
+  if (withTrail && inView && lastCx !== null && performance.now() - lastTrailAt > 45) {
+    lastTrailAt = performance.now();
+    const dx = lastCx - cx, dy = lastCy - cy;
+    const dist = Math.hypot(dx, dy);
+    if (dist > 1) spawnTrail(cx + 11, cy, dx / dist, dy / dist);
+  }
+  lastCx = cx; lastCy = cy;
+}
+function scheduleStar(withTrail) {
+  if (withTrail) pendingTrail = true;
+  if (starRaf) return;
+  starRaf = requestAnimationFrame(() => {
+    starRaf = 0;
+    const t = pendingTrail;
+    pendingTrail = false;
+    placeStar(t);
+  });
+}
+
+editor.addEventListener('focus', () => { showStar(true); scheduleStar(false); });
+editor.addEventListener('blur', () => { if (!isTyping && !voiceOn) showStar(false); });
+editor.addEventListener('input', () => { syncEmpty(); scheduleStar(true); });
+editor.addEventListener('scroll', () => scheduleStar(false));
+editor.addEventListener('keydown', (e) => {
+  if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End'].includes(e.key)) pendingTrail = true;
+});
+document.addEventListener('selectionchange', () => {
+  const sel = selInEditor();
+  if (sel) rememberPoint(sel.focusNode, sel.focusOffset);
+  if (sel && V.live && document.activeElement === editor && !caretFollows()) endLive();
+  if (sel || document.activeElement === editor) scheduleStar(false);
+});
+window.addEventListener('resize', () => scheduleStar(false));
+if (window.visualViewport) window.visualViewport.addEventListener('resize', () => scheduleStar(false));
+if (window.ResizeObserver) new ResizeObserver(() => scheduleStar(false)).observe(editor);
+if (document.fonts) {
+  if (document.fonts.ready) document.fonts.ready.then(() => scheduleStar(false));
+  if (document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', () => scheduleStar(false));
+}
+syncEmpty();
+scheduleStar(false);
+
+// ---------- Dikte langsung: teks ditulis di posisi kursor SAAT bicara ----------
+const TYPE_MS = 24;   // jeda dasar per huruf (ms): makin kecil makin cepat (sekarang 2x lebih lambat dari 12)
+const IS_ANDROID = /Android/i.test(navigator.userAgent);
+const wordsOf = (s) => s.split(/\s+/).filter(Boolean);
+const norm = (s) => s.toLowerCase().replace(/[^\p{L}\p{N}\s]/gu, '').replace(/\s+/g, ' ').trim();
+
+function linIndex(node, offset) {
+  const r = document.createRange();
+  r.selectNodeContents(editor);
+  try { r.setEnd(node, offset); } catch (e) { return -1; }
+  return r.toString().length;
+}
+
+// V.hyp: seluruh teks yang dikenali pada sesi ini. V.skip: jumlah kata yang sudah "terkunci"
+// (sudah ditulis sebelum kursor dipindah atau teks diubah). V.live: segmen yang sedang ditulis.
+// Perintah suara: ucapkan "titik", "koma", "tanda tanya", "tanda seru", "titik dua", "titik koma",
+// "baris baru", "paragraf baru", "buka kurung", "tutup kurung".
+const CMD2 = { 'titik dua': ':', 'titik koma': ';', 'tanda tanya': '?', 'tanda seru': '!', 'baris baru': '\n', 'paragraf baru': '\n\n', 'buka kurung': '(', 'tutup kurung': ')' };
+const CMD1 = { titik: '.', koma: ',' };
+function toWords(hyp, skip) {
+  const raw = wordsOf(hyp), out = [];
+  let open = false;
+  for (let i = 0; i < raw.length; i++) {
+    const a = norm(raw[i]), b = i + 1 < raw.length ? a + ' ' + norm(raw[i + 1]) : '';
+    let c = b && CMD2[b], used = 2;
+    if (!c) { c = CMD1[a]; used = 1; }
+    if (!c) { out.push(open ? '(' + raw[i] : raw[i]); open = false; continue; }
+    i += used - 1;
+    if (c === '(') { open = true; continue; }
+    const last = out.length - 1;
+    const nl = c.charAt(0) === '\n';
+    if (last >= skip && last >= 0 && (nl || !/\n$/.test(out[last]))) out[last] += c;
+    else out.push(c);
+  }
+  if (open) out.push('(');
+  return out;
+}
+function joinWords(ws) {
+  let o = '';
+  for (const w of ws) o += (o && o.charAt(o.length - 1) !== '\n' ? ' ' : '') + w;
+  return o;
+}
+
+const V = { hyp: '', skip: 0, live: null, raf: 0, ts: 0, expect: -1 };
+
+// Satu langkah penulisan: hanya bagian yang berbeda diganti (awalan dan akhiran yang sama dibiarkan),
+// jadi revisi hasil sementara tidak menghapus lalu mengetik ulang seluruh kalimat.
+function planStep(body, want, n) {
+  const m = Math.min(body.length, want.length);
+  let p = 0;
+  while (p < m && body.charCodeAt(p) === want.charCodeAt(p)) p++;
+  let s = 0;
+  while (s < m - p && body.charCodeAt(body.length - 1 - s) === want.charCodeAt(want.length - 1 - s)) s++;
+  const bm = body.length - p - s, wm = want.length - p - s;
+  if (!bm && !wm) return null;
+  return { at: p, del: bm, keep: s, piece: want.substr(p, Math.min(wm, Math.max(n, bm))) };
+}
+
+function liveOk(L) {
+  const d = L.node.data;
+  return editor.contains(L.node) &&
+    d.substr(L.start, L.body.length) === L.body &&
+    d.substr(L.start + L.body.length, L.suffix.length) === L.suffix;
+}
+function placeCaretAtLive() {
+  const L = V.live, pos = L.start + L.body.length;
+  rememberPoint(L.node, pos);
+  if (document.activeElement === editor) window.getSelection().collapse(L.node, pos);
+  V.expect = linIndex(L.node, pos);
+}
+// Kursor masih di ujung teks dikte? Kalau pengguna sudah memindahkannya, kursornya tidak boleh ditarik balik.
+function caretFollows() {
+  if (document.activeElement !== editor) return true;
+  const sel = selInEditor();
+  if (!sel) return true;
+  return sel.isCollapsed && linIndex(sel.focusNode, sel.focusOffset) === V.expect;
+}
+function keepCaretVisible() {
+  const g = caretGeometry();
+  const er = editor.getBoundingClientRect();
+  const mid = g.top + g.h / 2;
+  if (mid > er.bottom - 4) editor.scrollTop += mid - er.bottom + g.h;
+  else if (mid < er.top + 4) editor.scrollTop -= er.top - mid + g.h;
+}
+
+function stepLive(n) {
+  const L = V.live;
+  if (!L) return false;
+  if (!liveOk(L)) { endLive(); applyHyp(); return false; }   // teks diubah dari luar: kunci, lanjut di kursor sekarang
+  const plan = planStep(L.body, L.want, n);
+  if (!plan) return false;
+  const follow = caretFollows();
+  L.node.replaceData(L.start + plan.at, plan.del, plan.piece);
+  L.body = L.body.slice(0, plan.at) + plan.piece + L.body.slice(L.body.length - plan.keep);
+  if (follow) { placeCaretAtLive(); keepCaretVisible(); }
+  syncEmpty();
+  scheduleStar(true);
+  return L.body !== L.want;
+}
+
+// Kunci segmen: tampilkan sisa teksnya sekarang juga, lalu lepaskan. Kata berikutnya jatuh di kursor yang baru.
+function endLive() {
+  const L = V.live;
+  if (!L) return;
+  if (liveOk(L)) stepLive(1e9);
+  V.skip = L.skip0 + (L.body === L.want ? (L.n || 0) : wordsOf(L.body).length);
+  V.live = null;
+}
+
+function startLive() {
+  const focused = document.activeElement === editor && selInEditor();
+  const range = focused ? window.getSelection().getRangeAt(0).cloneRange() : pointRange();
+  if (!range.collapsed) { range.deleteContents(); range.collapse(true); }   // bicara menimpa teks yang diblok
+  let node = range.startContainer, off = range.startOffset;
+  if (node.nodeType !== 3) {
+    const t = document.createTextNode('');
+    range.insertNode(t);
+    node = t; off = 0;
+  }
+  const idx = linIndex(node, off);
+  const all = editor.textContent;
+  const prev = all.charAt(idx - 1), next = all.charAt(idx);
+  const prefix = prev && !/[\s(\[{"“‘]/.test(prev) ? ' ' : '';
+  const suffix = next && /[\p{L}\p{N}]/u.test(next) ? ' ' : '';
+  V.live = { node, start: off, body: '', want: '', prefix, suffix, skip0: V.skip };
+  if (suffix) node.insertData(off, suffix);
+  placeCaretAtLive();
+}
+
+function applyHyp() {
+  const ws = toWords(V.hyp, V.skip);
+  if (!ws.length && V.live) return;   // hasil kosong sesaat: jangan hapus teks yang sudah tampil
+  const text = joinWords(ws.slice(V.skip));
+  if (!V.live) {
+    if (!text) return;
+    startLive();
+  }
+  V.live.n = ws.length - V.skip;
+  V.live.want = (/^[.,?!:;)\n]/.test(text) ? '' : V.live.prefix) + text;
+  kick();
+}
+
+function pump(ts) {
+  V.raf = 0;
+  const dt = V.ts ? Math.min(64, ts - V.ts) : 16;
+  V.ts = ts;
+  const L = V.live;
+  const backlog = L ? Math.max(0, L.want.length - L.body.length) : 0;
+  const n = Math.max(1, Math.round(dt / TYPE_MS)) + Math.floor(backlog / 10);   // makin tertinggal, makin cepat mengejar
+  if (L && stepLive(n)) { V.raf = requestAnimationFrame(pump); return; }
+  V.ts = 0;
+  isTyping = false;
+  if (document.activeElement !== editor && !voiceOn) showStar(false);
+}
+function kick() {
+  if (V.raf) return;
+  isTyping = true;
+  showStar(true);
+  V.raf = requestAnimationFrame(pump);
+}
+
+// Pengguna menyentuh, mengubah, atau menempel teks: segmen dikte dikunci dulu, dikte lanjut di kursor yang baru.
+['pointerdown', 'touchstart', 'mousedown', 'beforeinput', 'cut', 'paste', 'drop']
+  .forEach((ev) => editor.addEventListener(ev, () => endLive(), { passive: true }));
+
+// ===== PETIR REALISTIS =====
+const boltCanvas = document.getElementById('boltCanvas');
+const bctx = boltCanvas.getContext('2d');
+let BW = 140; const BH = 36;
+function sizeBolt() {
+  const w = Math.max(64, Math.floor(plasmaWave.clientWidth || 140)), d = Math.min(window.devicePixelRatio || 1, 2);
+  BW = w; boltCanvas.style.width = w + 'px'; boltCanvas.width = w * d; boltCanvas.height = BH * d; bctx.setTransform(d, 0, 0, d, 0, 0);
+}
+window.addEventListener('resize', () => { if (voiceOn) sizeBolt(); });
+let boltTimer = null;
+
+function boltPath(x1, y1, x2, y2, disp, detail) {
+  let pts = [[x1, y1], [x2, y2]];
+  for (let i = 0; i < detail; i++) {
+    const next = [pts[0]];
+    for (let j = 0; j < pts.length - 1; j++) {
+      const [ax, ay] = pts[j], [bx, by] = pts[j + 1];
+      const mx = (ax + bx) / 2, my = (ay + by) / 2;
+      const len = Math.hypot(bx - ax, by - ay) || 1;
+      const nx = -(by - ay) / len, ny = (bx - ax) / len;
+      const o = (Math.random() - 0.5) * disp;
+      next.push([mx + nx * o, my + ny * o], pts[j + 1]);
+    }
+    pts = next; disp *= 0.55;
+  }
+  return pts;
+}
+function strokePath(pts, w, color, alpha) {
+  bctx.globalAlpha = alpha;
+  bctx.strokeStyle = color;
+  bctx.lineWidth = w;
+  bctx.lineJoin = 'miter';
+  bctx.lineCap = 'round';
+  bctx.beginPath();
+  pts.forEach((p, i) => i ? bctx.lineTo(p[0], p[1]) : bctx.moveTo(p[0], p[1]));
+  bctx.stroke();
+}
+function drawBoltFrame() {
+  bctx.clearRect(0, 0, BW, BH);
+  if (Math.random() < 0.12) return;
+  const flash = 0.6 + Math.random() * 0.4;
+  const startX = BW - 2, startY = BH / 2;
+  const endX = 4, endY = BH / 2 + (Math.random() - 0.5) * 14;
+  const main = boltPath(startX, startY, endX, endY, 22, 6);
+  const branches = [];
+  const count = 2 + Math.floor(BW / 70 + Math.random() * 3);
+  for (let i = 0; i < count; i++) {
+    const p = main[Math.floor(Math.random() * (main.length - 6)) + 3];
+    const dir = Math.random() < 0.5 ? -1 : 1;
+    const bx = p[0] - (10 + Math.random() * 28) * Math.max(1, BW / 140);
+    const by = p[1] + dir * (6 + Math.random() * 12);
+    branches.push(boltPath(p[0], p[1], bx, Math.max(1, Math.min(BH - 1, by)), 9, 3));
+  }
+  bctx.save();
+  const gA = bctx.createLinearGradient(0, 0, BW, 0), gB = bctx.createLinearGradient(0, 0, BW, 0);
+  for (let i = 0; i <= 4; i++) {
+    gA.addColorStop(i / 4, 'rgb(' + voiceCol(i * 0.05, 0.58).join(',') + ')');
+    gB.addColorStop(i / 4, 'rgb(' + voiceCol(i * 0.05, 0.82).join(',') + ')');
+  }
+  bctx.shadowColor = 'rgb(' + voiceCol(0.1, 0.58).join(',') + ')';
+  bctx.shadowBlur = 8;
+  [main, ...branches].forEach((pts, i) => {
+    const k = i === 0 ? 1 : 0.6;
+    strokePath(pts, 4.5 * k, gA, 0.32 * flash);
+    strokePath(pts, 2.4 * k, gB, 0.62 * flash);
+  });
+  bctx.shadowBlur = 0;
+  [main, ...branches].forEach((pts, i) => strokePath(pts, i === 0 ? 1.3 : 0.8, '#ffffff', flash));
+  bctx.restore();
+  bctx.globalAlpha = 1;
+}
+function startBolt() {
+  if (boltTimer) return;
+  const tick = () => { drawBoltFrame(); boltTimer = setTimeout(tick, 60 + Math.random() * 90); };
+  tick();
+}
+function stopBolt() {
+  clearTimeout(boltTimer); boltTimer = null;
+  bctx.clearRect(0, 0, BW, BH);
+}
+
+// ===== SUARA: klik petir pertama = mulai, klik kedua = berhenti =====
+// Tiga mesin, semuanya menulis lewat jalur yang sama (V.hyp -> applyHyp), jadi cara teks muncul di kursor tidak berubah:
+//  - OFFLINE : Whisper berjalan di perangkat sendiri. Setelah modelnya terunduh sekali, tidak butuh internet sama sekali.
+//  - ONLINE  : Google Speech lewat Apps Script (Code.gs). Isi VCFG.GS_URL dengan alamat Web App-nya.
+//  - WEB     : dikte bawaan browser. Hanya dipakai bila VCFG.GS_URL kosong. Inilah yang berbunyi "dut" tiap sambung ulang.
+// OFFLINE dan ONLINE memakai mikrofon sendiri (tidak ada bunyi "dut"), memotong ucapan per kalimat, dan mengirim audio utuh tanpa kompresi.
+// Tiap menyalakan petir dibuat SESI BARU (id sendiri, mikrofon sendiri, antrean sendiri). Tiap pengunjung/tab punya sesinya sendiri, tidak berebut.
+const VCFG = {
+  GS_URL: 'https://script.google.com/macros/s/AKfycbwqwkWOQbA32rKzMHl17KVkQwxxhLARUWez1TqSyY2jqlz9Gag3yw4n4bWx8k_qkwvNqg/exec',        // alamat Web App Apps Script (berakhiran /exec). Kosong = mode ONLINE memakai dikte bawaan browser.
+  GS_TOKEN: '',      // opsional: samakan dengan TOKEN di Code.gs
+  LANG: 'id-ID',
+  MODEL_PREMIUM: 'onnx-community/whisper-small',   // lebih akurat, unduhan lebih besar (butuh HP/PC yang cukup kuat)
+  MODEL_FAST: 'onnx-community/whisper-base',       // lebih ringan dan cepat
+  TJS: 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.5.2'
+};
+
+/*VPURE*/
+// ---------- Bagian murni (tanpa DOM): penyampel ulang, pemotong ucapan (VAD), pembersih hasil, antrean berurutan ----------
+const VR = 16000;   // semua mesin memakai 16 kHz mono
+
+// Mengubah laju sampel mikrofon (biasanya 48000/44100) ke 16000 dengan filter sinc berjendela (bukan sekadar ambil tiap sampel ke-3),
+// jadi desis frekuensi tinggi tidak "menyelinap" menjadi bunyi aneh yang membingungkan pengenal suara.
+class VResampler {
+  constructor(inRate, outRate) {
+    this.out = outRate || VR;
+    this.r = inRate / this.out;
+    this.same = Math.abs(inRate - this.out) < 1;
+    this.fc = Math.min(1, 1 / this.r);
+    this.W = 8 / this.fc;                 // 8 titik nol di tiap sisi
+    this.buf = new Float32Array(0);
+    this.p = 0;
+  }
+  push(x) {
+    if (this.same) return x;
+    const b = new Float32Array(this.buf.length + x.length);
+    b.set(this.buf, 0); b.set(x, this.buf.length);
+    this.buf = b;
+    const W = this.W, fc = this.fc, o = [];
+    while (this.p + W < b.length) {
+      const p = this.p, j0 = Math.max(0, Math.ceil(p - W)), j1 = Math.floor(p + W);
+      let acc = 0, ws = 0;
+      for (let j = j0; j <= j1; j++) {
+        const d = j - p, a = fc * d;
+        const s = a === 0 ? 1 : Math.sin(Math.PI * a) / (Math.PI * a);
+        const t = d / W;                                          // -1..1
+        const w = 0.42 + 0.5 * Math.cos(Math.PI * t) + 0.08 * Math.cos(2 * Math.PI * t);   // jendela Blackman
+        const h = s * w;
+        acc += b[j] * h; ws += h;
+      }
+      o.push(ws ? acc / ws : 0);
+      this.p += this.r;
+    }
+    const drop = Math.max(0, Math.floor(this.p - W) - 1);
+    if (drop > 0) { this.buf = b.slice(drop); this.p -= drop; }
+    return Float32Array.from(o);
+  }
+}
+
+// Pemotong ucapan: mendengar kapan orang mulai dan selesai bicara, lalu menyerahkan satu kalimat utuh.
+//  - ambang menyesuaikan kebisingan ruangan (noise floor berjalan)
+//  - 0,4 detik sebelum bunyi pertama ikut dibawa (huruf pertama tidak terpotong)
+//  - jeda penutup menyusut bila ucapan panjang, dan ada batas keras supaya tidak melewati 30 detik milik Whisper
+class VSegmenter {
+  constructor(o) {
+    this.o = Object.assign({ silMs: 750, preMs: 400, postMs: 250, minMs: 260, maxMs: 26000, onStart() { }, onSeg() { } }, o || {});
+    this.FR = 320;                          // 20 ms
+    this.carry = new Float32Array(0);
+    this.nf = -62; this.cal = 0; this.calSum = 0;
+    this.st = 0; this.ring = []; this.run = 0;
+    this.seg = []; this.sil = 0; this.sp = 0;
+  }
+  thrOn() { return Math.max(this.nf + 11, -50); }
+  thrOff() { return Math.max(this.nf + 7, -54); }
+  endSil() {
+    const k = this.sp < 6000 ? 1 : this.sp < 12000 ? 0.75 : this.sp < 18000 ? 0.55 : 0.4;
+    return Math.max(260, this.o.silMs * k);
+  }
+  feed(x) {
+    let b = x;
+    if (this.carry.length) { b = new Float32Array(this.carry.length + x.length); b.set(this.carry, 0); b.set(x, this.carry.length); }
+    const FR = this.FR; let i = 0;
+    for (; i + FR <= b.length; i += FR) this.frame(b.slice(i, i + FR));
+    this.carry = b.slice(i);
+  }
+  frame(f) {
+    let s = 0;
+    for (let k = 0; k < f.length; k++) s += f[k] * f[k];
+    const db = Math.max(-100, 20 * Math.log10(Math.sqrt(s / f.length) + 1e-7));
+    if (this.cal < 10) {                    // 200 ms pertama: kenali kebisingan ruangan
+      this.cal++; this.calSum += db;
+      if (this.cal === 10) this.nf = Math.max(-80, Math.min(-40, this.calSum / 10));
+      this.ring.push(f); if (this.ring.length > 25) this.ring.shift();
+      return;
+    }
+    if (this.st === 0) {
+      if (db < this.thrOn()) { this.nf = Math.max(-80, Math.min(-35, this.nf + (db - this.nf) * (db < this.nf ? 0.2 : 0.02))); this.run = 0; }
+      else this.run++;
+      this.ring.push(f);
+      const cap = Math.ceil(this.o.preMs / 20) + 3;
+      while (this.ring.length > cap) this.ring.shift();
+      if (this.run >= 3) {
+        this.st = 1; this.seg = this.ring.slice(); this.ring = [];
+        this.sil = 0; this.sp = this.run * 20; this.run = 0;
+        try { this.o.onStart(); } catch (e) { }
+      }
+      return;
+    }
+    this.seg.push(f);
+    if (db > this.thrOff()) { this.sil = 0; this.sp += 20; } else this.sil += 20;
+    if (this.sil >= this.endSil()) this.finish(false);
+    else if (this.seg.length * 20 >= this.o.maxMs) this.finish(true);
+  }
+  finish(forced) {
+    let seg = this.seg;
+    if (!forced) {
+      const drop = Math.max(0, Math.floor((this.sil - this.o.postMs) / 20));
+      if (drop) seg = seg.slice(0, Math.max(1, seg.length - drop));
+    }
+    const sp = this.sp;
+    this.seg = []; this.sil = 0; this.sp = 0;
+    if (!forced) { this.st = 0; this.ring = []; this.run = 0; }
+    if (sp < this.o.minMs) return;
+    const pcm = new Float32Array(seg.length * this.FR);
+    let pk = 0;
+    for (let n = 0; n < seg.length; n++) { pcm.set(seg[n], n * this.FR); }
+    for (let k = 0; k < pcm.length; k++) { const a = Math.abs(pcm[k]); if (a > pk) pk = a; }
+    if (pk < 0.012) return;                 // nyaris senyap: bukan ucapan
+    try { this.o.onSeg({ pcm, ms: seg.length * 20, sp, peak: pk }); } catch (e) { }
+  }
+  flush() {                                 // dipanggil saat berhenti: ucapan yang sedang berjalan tetap diproses
+    if (this.st === 1) { this.sil = Math.max(this.sil, 0); this.finish(false); }
+    this.st = 0; this.ring = []; this.run = 0; this.carry = new Float32Array(0);
+  }
+}
+
+// Naikkan volume suara yang pelan (tanpa mengubah yang sudah keras) supaya kata-kata lirih tetap terdengar jelas oleh mesin.
+function vPrep(pcm) {
+  let pk = 0;
+  for (let k = 0; k < pcm.length; k++) { const a = Math.abs(pcm[k]); if (a > pk) pk = a; }
+  const g = pk > 0 && pk < 0.5 ? Math.min(0.8 / pk, 6) : 1;
+  const o = new Float32Array(pcm.length);
+  for (let k = 0; k < pcm.length; k++) o[k] = pcm[k] * g;
+  return o;
+}
+function vPcmToB64(f32) {                   // PCM 16-bit little-endian (tanpa kompresi, jadi tidak ada penurunan mutu) lalu base64
+  const i16 = new Int16Array(f32.length);
+  for (let k = 0; k < f32.length; k++) { const v = Math.max(-1, Math.min(1, f32[k])); i16[k] = v < 0 ? v * 32768 : v * 32767; }
+  const u8 = new Uint8Array(i16.buffer); let s = '';
+  for (let k = 0; k < u8.length; k += 0x8000) s += String.fromCharCode.apply(null, u8.subarray(k, k + 0x8000));
+  return btoa(s);
+}
+
+// Pembersih hasil: membuang "halusinasi" khas Whisper saat hanya ada bunyi latar, keterangan [Musik], tulisan non-Latin yang nyasar, dan kata yang berulang-ulang.
+const V_PHANTOM = ['terima kasih telah menonton', 'terima kasih sudah menonton', 'terima kasih atas perhatiannya', 'sampai jumpa di video berikutnya', 'sampai jumpa di video selanjutnya',
+  'jangan lupa subscribe', 'jangan lupa like', 'subtitle by', 'subtitles by', 'amara org', 'terjemahan oleh', 'thanks for watching', 'thank you for watching', 'please subscribe', 'untuk menonton video'];
+const vNorm = (s) => String(s).toLowerCase().replace(/[^\p{L}\p{N}\s]/gu, '').replace(/\s+/g, ' ').trim();
+function vCollapse(w) {
+  for (let n = 1; n <= 4; n++) {
+    for (let i = 0; i + n * 4 <= w.length;) {
+      let k = 1;
+      while (i + (k + 1) * n <= w.length) {
+        let same = true;
+        for (let q = 0; q < n; q++) if (vNorm(w[i + q]) !== vNorm(w[i + k * n + q])) { same = false; break; }
+        if (!same) break; k++;
+      }
+      if (k >= 4) { w.splice(i + n, (k - 1) * n); i += n; } else i++;
+    }
+  }
+  return w;
+}
+function vClean(t, info) {
+  t = String(t || '').replace(/[​-‍﻿]/g, '').replace(/\s+/g, ' ').trim();
+  if (!t) return '';
+  if (/^(\[[^\]]*\]|\([^)]*\)|\*[^*]*\*|[♪♫\s.])+$/u.test(t)) return '';
+  const letters = t.match(/\p{L}/gu) || [];
+  const latin = t.match(/[A-Za-zÀ-ɏ]/g) || [];
+  if (letters.length && latin.length / letters.length < 0.7) return '';
+  const n = vNorm(t);
+  for (const p of V_PHANTOM) if (n === p || (n.indexOf(p) >= 0 && n.length < p.length + 24)) return '';
+  let w = vCollapse(t.split(' '));
+  if (info && info.sp != null && w.length > 5 + 7 * (info.sp / 1000)) return '';   // terlalu banyak kata untuk durasi bicaranya
+  return w.join(' ');
+}
+
+// Hasil dari beberapa mesin bisa selesai tidak berurutan (jaringan lag); teks tetap ditulis sesuai urutan ucapan.
+class VOrder {
+  constructor(commit) { this.c = commit; this.next = 0; this.seq = 0; this.m = new Map(); }
+  take() { return this.seq++; }
+  get pending() { return this.seq - this.next; }
+  done(i, text) {
+    if (i < this.next || this.m.has(i)) return;
+    this.m.set(i, text || '');
+    while (this.m.has(this.next)) {
+      const t = this.m.get(this.next); this.m.delete(this.next); this.next++;
+      if (t) this.c(t);
+    }
+  }
+  skipAll() { for (let i = this.next; i < this.seq; i++) if (!this.m.has(i)) this.done(i, ''); }
+}
+/*ENDVPURE*/
+
+const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+const voiceMsg = document.getElementById('voiceMsg');
+const modeBtn = document.getElementById('modeBtn');
+const modeTxt = document.getElementById('modeTxt');
+let voiceMsgTimer = null;
+function voiceNote(t) {
+  voiceMsg.textContent = t;
+  voiceMsg.classList.add('show');
+  clearTimeout(voiceMsgTimer);
+  voiceMsgTimer = setTimeout(() => voiceMsg.classList.remove('show'), 4500);
+}
+const VOICE_ERR = {
+  'not-allowed': 'Izin mikrofon ditolak. Izinkan mikrofon untuk halaman ini.',
+  'service-not-allowed': 'Dikte suara diblokir browser ini.',
+  'audio-capture': 'Mikrofon tidak ditemukan atau sedang dipakai aplikasi lain.',
+  'language-not-supported': 'Bahasa Indonesia tidak didukung dikte di perangkat ini.',
+  'network': 'Dikte butuh internet. Periksa koneksi.'
+};
+
+// Sebagian HP Android mengirim tiap hasil sementara sebagai entri kumulatif: yang sudah termuat dibuang.
+const FIXID = [[/\bas+alam+u?\s*'?alaiku?m\b/gi, 'assalamualaikum'], [/\bwa\s*'?alaiku?m\s*salam\b/gi, 'waalaikumsalam'], [/\bin\s*sya\s*allah\b/gi, 'insyaAllah'], [/\bma\s*sya\s*allah\b/gi, 'masyaAllah']];
+function fixId(s) { for (let i = 0; i < FIXID.length; i++) s = s.replace(FIXID[i][0], FIXID[i][1]); return s; }
+// Hasil akhir: pilih alternatif dengan keyakinan tertinggi (hasil sementara tetap yang pertama).
+function pickAlt(r) { let b = r[0]; if (r.isFinal) for (let k = 1; k < r.length; k++) if ((r[k].confidence || 0) > (b.confidence || 0) + 0.04) b = r[k]; return b; }
+function mergeResults(res) {
+  let acc = '';
+  for (let i = 0; i < res.length; i++) {
+    const t = (pickAlt(res[i]).transcript || '').trim();
+    if (!t) continue;
+    if (!acc) { acc = t; continue; }
+    if (IS_ANDROID) {
+      const na = norm(acc), nt = norm(t);
+      if (nt.startsWith(na)) { acc = t; continue; }
+      if (na.startsWith(nt)) continue;
+    }
+    acc += ' ' + t;
+  }
+  return fixId(acc);
+}
+
+function setVoiceUI(on) {
+  voiceFlow(on);
+  plasmaWave.classList.toggle('active', on);
+  if (on) { sizeBolt(); startBolt(); } else stopBolt();
+  alive.classList.toggle('mic', on);
+  boltBtn.style.color = on ? 'var(--voice)' : '#94a3b8';
+  boltBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+  boltBtn.title = on ? 'Klik lagi untuk berhenti' : 'Aktifkan Dikte Suara';
+  if (on) { showStar(true); scheduleStar(false); }
+  else if (!isTyping && document.activeElement !== editor) showStar(false);
+  paintMode();
+}
+
+// ---------- Pilihan mode (chip kecil di sebelah petir): AUTO > ONLINE > OFFLINE PREMIUM > OFFLINE CEPAT ----------
+const MODES = ['auto', 'online', 'pro', 'fast'];
+const MODE_LABEL = { auto: 'AUTO', online: 'ONLINE', pro: 'OFFLINE PREMIUM', fast: 'OFFLINE CEPAT' };
+const MODE_HINT = {
+  auto: 'AUTO: online bila internet bagus, pindah ke offline sendiri bila jaringan buruk',
+  online: 'ONLINE: Google lewat Apps Script (butuh internet)',
+  pro: 'OFFLINE PREMIUM: Whisper small di perangkat ini (paling akurat)',
+  fast: 'OFFLINE CEPAT: Whisper base di perangkat ini (lebih ringan)'
+};
+function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) { } }
+const VS = { mode: MODES.indexOf(lsGet('dikte.vmode')) >= 0 ? lsGet('dikte.vmode') : 'auto', ses: null, ord: null, webDrain: false };
+const rid = () => Array.from(crypto.getRandomValues(new Uint8Array(8)), (b) => b.toString(16).padStart(2, '0')).join('');
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const modelFor = () => VS.mode === 'pro' ? VCFG.MODEL_PREMIUM : VS.mode === 'fast' ? VCFG.MODEL_FAST : (navigator.gpu ? VCFG.MODEL_PREMIUM : VCFG.MODEL_FAST);
+
+function paintMode() {
+  let t = MODE_LABEL[VS.mode];
+  const wantsW = VS.mode === 'pro' || VS.mode === 'fast' || (VS.ses && VS.ses.eng === 'whisper');
+  if (wantsW && VW.st === 'loading') t = (VS.mode === 'pro' ? 'PREMIUM' : VS.mode === 'fast' ? 'CEPAT' : 'OFFLINE') + ' ' + VW.pct + '%';
+  else if (voiceOn && VS.ses && VS.mode === 'auto') t += ' · ' + ({ gs: 'GS', web: 'WEB', whisper: 'OFFLINE' }[VS.ses.eng] || '');
+  modeTxt.textContent = t;
+  modeBtn.classList.toggle('on', voiceOn);
+  modeBtn.classList.toggle('busy', wantsW && VW.st === 'loading');
+  modeBtn.title = MODE_HINT[VS.mode] + '. Klik untuk ganti.';
+  if (voiceOn && plasmaWave.clientWidth && Math.abs(plasmaWave.clientWidth - BW) > 2) sizeBolt();   // lebar petir mengikuti sisa ruang
+}
+modeBtn.addEventListener('mousedown', (e) => e.preventDefault());
+modeBtn.addEventListener('click', () => {
+  VS.mode = MODES[(MODES.indexOf(VS.mode) + 1) % MODES.length];
+  lsSet('dikte.vmode', VS.mode);
+  voiceNote(MODE_HINT[VS.mode]);
+  if (voiceOn) { VCFG._forceWeb = false; VCFG._forceOffline = false; voiceEnd(true); voiceBegin(); } else paintMode();
+  paintMode();
+});
+
+// ---------- Whisper di Web Worker (tidak mengganggu layar). Satu worker per tab; model tersimpan di cache browser ----------
+const VW = { w: null, model: '', st: 'idle', pct: 0, dev: '', p: null, jobs: new Map(), id: 0, idleT: 0 };
+function workerURL() {
+  const src = "import { pipeline, env } from '" + VCFG.TJS + "';\n" +
+    "env.allowLocalModels = false;\n" +
+    "let asr = null, chain = Promise.resolve();\n" +
+    "const files = {};\n" +
+    "function prog(p) { if (p && p.status === 'progress' && p.total) { files[p.file] = { l: p.loaded, t: p.total }; let L = 0, T = 0; for (const k in files) { L += files[k].l; T += files[k].t; } postMessage({ t: 'prog', p: Math.min(99, Math.round(100 * L / T)) }); } }\n" +
+    "async function load(model, gpu) {\n" +
+    "  const tries = [];\n" +
+    "  if (gpu && self.navigator && self.navigator.gpu) tries.push({ device: 'webgpu', dtype: { encoder_model: 'fp32', decoder_model_merged: 'q4' } });\n" +
+    "  tries.push({ device: 'wasm', dtype: 'q8' });\n" +
+    "  tries.push({ device: 'wasm' });\n" +
+    "  let last = '';\n" +
+    "  for (const o of tries) {\n" +
+    "    try { asr = await pipeline('automatic-speech-recognition', model, Object.assign({ progress_callback: prog }, o)); postMessage({ t: 'ready', dev: o.device }); return; }\n" +
+    "    catch (e) { last = String((e && e.message) || e); }\n" +
+    "  }\n" +
+    "  postMessage({ t: 'fail', err: last });\n" +
+    "}\n" +
+    "async function run(m) {\n" +
+    "  try { const o = await asr(m.pcm, { language: 'indonesian', task: 'transcribe', chunk_length_s: 30, return_timestamps: false }); postMessage({ t: 'res', id: m.id, text: String((o && o.text) || '').trim() }); }\n" +
+    "  catch (e) { postMessage({ t: 'res', id: m.id, err: String((e && e.message) || e) }); }\n" +
+    "}\n" +
+    "self.onmessage = (e) => { const m = e.data; if (m.t === 'load') chain = chain.then(() => load(m.model, m.gpu)); else if (m.t === 'run') chain = chain.then(() => run(m)); };\n";
+  return URL.createObjectURL(new Blob([src], { type: 'text/javascript' }));
+}
+function whisperFailJobs(msg) { VW.jobs.forEach((j) => j.rej(new Error(msg))); VW.jobs.clear(); }
+function whisperKill() {
+  clearTimeout(VW.idleT);
+  if (VW.w) { try { VW.w.terminate(); } catch (e) { } }
+  VW.w = null; VW.p = null;
+  if (VW.st !== 'fail') VW.st = 'idle';
+  VW.pct = 0;
+  whisperFailJobs('worker berhenti');
+  paintMode();
+}
+function whisperLoad(model) {
+  if (VW.w && VW.model === model && (VW.st === 'ready' || VW.st === 'loading') && VW.p) return VW.p;
+  whisperKill();
+  VW.model = model; VW.st = 'loading'; VW.pct = 0; paintMode();
+  const p = VW.p = new Promise((res, rej) => {
+    let w;
+    try { const u = workerURL(); w = new Worker(u, { type: 'module' }); setTimeout(() => URL.revokeObjectURL(u), 60000); }
+    catch (e) { VW.st = 'fail'; VW.p = null; paintMode(); rej(new Error('Browser ini tidak mendukung suara offline.')); return; }
+    VW.w = w;
+    w.onmessage = (e) => {
+      const m = e.data;
+      if (m.t === 'prog') { VW.pct = m.p; paintMode(); }
+      else if (m.t === 'ready') { VW.st = 'ready'; VW.dev = m.dev; VW.pct = 100; paintMode(); voiceNote('Suara offline siap (' + (m.dev === 'webgpu' ? 'GPU' : 'CPU') + ').'); res(); }
+      else if (m.t === 'fail') { VW.st = 'fail'; const w0 = VW.w; VW.w = null; VW.p = null; try { w0.terminate(); } catch (x) { } paintMode(); rej(new Error(m.err || 'gagal memuat model')); }
+      else if (m.t === 'res') { const j = VW.jobs.get(m.id); if (j) { VW.jobs.delete(m.id); if (m.err) j.rej(new Error(m.err)); else j.res(m.text); } }
+    };
+    w.onerror = () => {
+      const was = VW.st; VW.st = 'fail';
+      whisperFailJobs('worker error'); VW.w = null; VW.p = null;
+      try { w.terminate(); } catch (x) { }
+      paintMode(); if (was === 'loading') rej(new Error('Model suara offline gagal dimuat. Hubungkan internet sekali untuk mengunduhnya.'));
+    };
+    w.postMessage({ t: 'load', model, gpu: !!navigator.gpu });
+  });
+  p.catch(() => { });
+  return p;
+}
+async function whisperRun(pcm) {
+  await whisperLoad(modelFor());
+  clearTimeout(VW.idleT);
+  const w = VW.w;
+  if (!w) throw new Error('worker tidak ada');
+  return new Promise((res, rej) => {
+    const id = ++VW.id;
+    const tm = setTimeout(() => { if (VW.jobs.has(id)) { VW.jobs.delete(id); rej(new Error('terlalu lama')); } }, 120000);
+    VW.jobs.set(id, { res: (t) => { clearTimeout(tm); res(t); }, rej: (e) => { clearTimeout(tm); rej(e); } });
+    w.postMessage({ t: 'run', id, pcm }, [pcm.buffer]);
+  });
+}
+// Pekerja dimatikan 2 menit setelah suara berhenti (hemat memori HP); menyalakan lagi cepat karena model ada di cache.
+function whisperIdleLater() {
+  clearTimeout(VW.idleT);
+  VW.idleT = setTimeout(() => { if (!voiceOn && !(VS.ord && VS.ord.pending)) whisperKill(); }, 120000);
+}
+
+// ---------- ONLINE: Google Speech lewat Apps Script. Gagal/lag: coba ulang dengan id yang sama (server tidak menagih dua kali) ----------
+async function gsRun(ses, i, seg) {
+  const body = JSON.stringify({ k: VCFG.GS_TOKEN, sid: ses.id, n: i, rate: VR, lang: VCFG.LANG, a: vPcmToB64(vPrep(seg.pcm)) });
+  const waits = [0, 700, 1800, 4000];
+  let err = null;
+  for (let a = 0; a < waits.length; a++) {
+    if (navigator.onLine === false) throw new Error('offline');
+    if (waits[a]) await sleep(waits[a]);
+    const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), 20000 + a * 5000);
+    try {
+      const r = await fetch(VCFG.GS_URL, { method: 'POST', body, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, signal: ctl.signal, cache: 'no-store', redirect: 'follow', credentials: 'omit' });
+      const j = await r.json();
+      clearTimeout(tm);
+      if (j && j.ok) return String(j.t || '');
+      err = new Error((j && j.e) || 'gs');
+      if (j && j.perm) { err.perm = true; throw err; }
+    } catch (e) { clearTimeout(tm); err = e; if (e && e.perm) throw e; }
+  }
+  throw err || new Error('gs');
+}
+
+// ---------- Jalur segmen: potong ucapan -> mesin -> urut -> tulis ----------
+function vCommit(text) {
+  V.hyp = V.hyp ? V.hyp + ' ' + text : text;
+  applyHyp();
+}
+function ordGet() { if (!VS.ord) VS.ord = new VOrder(vCommit); return VS.ord; }
+async function segRun(ses, seg) {
+  if (ses.eng === 'gs') {
+    try { return await gsRun(ses, seg.i, seg); }
+    catch (e) {
+      if (VS.mode === 'auto' && (canPreload() || VW.st === 'ready')) {
+        ses.eng = 'whisper'; ses.seg.o.silMs = 800; paintMode();
+        voiceNote('Jaringan buruk, pindah ke suara offline.');
+        return whisperRun(vPrep(seg.pcm));
+      }
+      voiceNote(e && e.perm ? 'Layanan suara online menolak permintaan: ' + e.message : 'Jaringan bermasalah: satu kalimat gagal diproses.');
+      throw e;
+    }
+  }
+  return whisperRun(vPrep(seg.pcm));
+}
+function segIn(ses, seg) {
+  const ord = ordGet();
+  if (ord.pending > 30) { voiceNote('Antrean suara penuh, sebagian ucapan dilewati.'); return; }
+  const i = ord.take(); seg.i = i;
+  const info = { sp: seg.sp };
+  segRun(ses, seg).then((t) => { ord.done(i, vClean(t, info)); afterSeg(); }, (e) => {
+    if (ses.eng === 'whisper' && !seg.noted) voiceNote(String((e && e.message) || 'Suara offline gagal.').slice(0, 120));
+    ord.done(i, ''); afterSeg();
+  });
+}
+function afterSeg() { if (!voiceOn && VS.ord && !VS.ord.pending) whisperIdleLater(); }
+
+// ---------- Mikrofon sendiri (dipakai ONLINE-GS dan OFFLINE) ----------
+const CAP_SRC = "class P extends AudioWorkletProcessor{constructor(){super();this.b=new Float32Array(2048);this.n=0}process(i){const c=i[0]&&i[0][0];if(c){for(let k=0;k<c.length;k++){this.b[this.n++]=c[k];if(this.n===2048){this.port.postMessage(this.b.slice(0));this.n=0}}}return true}}registerProcessor('dikte-cap',P)";
+function micTeardown(ses) {
+  try { if (ses.node) { ses.node.disconnect(); if (ses.node.port) ses.node.port.onmessage = null; ses.node.onaudioprocess = null; } } catch (e) { }
+  try { if (ses.src) ses.src.disconnect(); } catch (e) { }
+  try { if (ses.stream) ses.stream.getTracks().forEach((t) => { t.onended = null; t.stop(); }); } catch (e) { }
+  try { if (ses.ctx && ses.ctx.state !== 'closed') ses.ctx.close(); } catch (e) { }
+  ses.node = ses.src = ses.stream = ses.ctx = null;
+}
+async function micOpen(ses) {
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { const e = new Error('no-media'); e.name = 'NoMedia'; throw e; }
+  const AC = window.AudioContext || window.webkitAudioContext;
+  const ctx = ses.ctx = new AC({ latencyHint: 'interactive' });      // dibuat langsung saat klik supaya iOS mengizinkan
+  try { ctx.resume(); } catch (e) { }
+  let stream;
+  try { stream = await navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true, autoGainControl: true } }); }
+  catch (e) { micTeardown(ses); throw e; }
+  if (!ses.alive) { stream.getTracks().forEach((t) => t.stop()); micTeardown(ses); return; }
+  ses.stream = stream;
+  const rs = new VResampler(ctx.sampleRate, VR);
+  const take = (f) => { if (ses.alive) ses.seg.feed(rs.push(f)); };
+  ses.src = ctx.createMediaStreamSource(stream);
+  const mute = ctx.createGain(); mute.gain.value = 0; mute.connect(ctx.destination);
+  let done = false;
+  if (ctx.audioWorklet && window.AudioWorkletNode) {
+    try {
+      const u = URL.createObjectURL(new Blob([CAP_SRC], { type: 'text/javascript' }));
+      await ctx.audioWorklet.addModule(u); URL.revokeObjectURL(u);
+      const n = new AudioWorkletNode(ctx, 'dikte-cap', { numberOfInputs: 1, numberOfOutputs: 1, outputChannelCount: [1] });
+      n.port.onmessage = (e) => take(e.data);
+      ses.src.connect(n); n.connect(mute); ses.node = n; done = true;
+    } catch (e) { }
+  }
+  if (!done) {
+    const n = ctx.createScriptProcessor(4096, 1, 1);
+    n.onaudioprocess = (e) => take(e.inputBuffer.getChannelData(0).slice(0));
+    ses.src.connect(n); n.connect(mute); ses.node = n;
+  }
+  stream.getAudioTracks().forEach((t) => { t.onended = () => micLost(ses); });
+}
+// Mikrofon putus (Bluetooth berpindah, aplikasi lain merebut, layar mati): sambung ulang diam-diam, tanpa bunyi apa pun.
+async function micLost(ses) {
+  if (!ses.alive || ses !== VS.ses) return;
+  micTeardown(ses);
+  for (let a = 0; a < 6 && ses.alive && ses === VS.ses; a++) {
+    await sleep(Math.min(400 * Math.pow(2, a), 4000));
+    if (document.hidden) { a--; continue; }
+    try { await micOpen(ses); if (ses.stream) { paintMode(); return; } } catch (e) { if (e && e.name === 'NotAllowedError') break; }
+  }
+  if (ses.alive && ses === VS.ses) { voiceNote('Mikrofon terputus. Klik petir lagi untuk menyambung.'); voiceStopUI(); }
+}
+document.addEventListener('visibilitychange', () => {
+  const s = VS.ses;
+  if (document.hidden || !s || !s.alive || s.eng === 'web') return;
+  try { if (s.ctx && s.ctx.state === 'suspended') s.ctx.resume(); } catch (e) { }
+  const tr = s.stream && s.stream.getAudioTracks()[0];
+  if (!tr || tr.readyState !== 'live') micLost(s);
+});
+
+// ---------- WEB: dikte bawaan browser (cadangan) ----------
+let recognition = null, listening = false, restartTimer = null, failStreak = 0, lastStartAt = 0;
+function startRecognition() {
+  if (!voiceOn || !recognition || listening || !VS.ses || VS.ses.eng !== 'web') return;
+  try { recognition.start(); } catch (e) { }
+}
+function scheduleRestart(delay) {
+  clearTimeout(restartTimer);
+  restartTimer = setTimeout(() => { restartTimer = null; startRecognition(); }, delay);
+}
+if (SpeechRecognition) {
+  recognition = new SpeechRecognition();
+  recognition.lang = VCFG.LANG;
+  recognition.interimResults = true;      // teks langsung muncul saat bicara
+  recognition.continuous = !IS_ANDROID;   // Android: satu ucapan per putaran lalu nyala ulang otomatis (lebih bersih)
+  recognition.maxAlternatives = 3;
+
+  recognition.onstart = function () {
+    listening = true;
+    lastStartAt = Date.now();
+    endLive();
+    V.hyp = '';
+    V.skip = 0;
+  };
+  recognition.onresult = function (event) {
+    if (!VS.webDrain && !(VS.ses && VS.ses.eng === 'web')) return;
+    V.hyp = mergeResults(event.results);
+    applyHyp();
+  };
+  recognition.onerror = function (event) {
+    if (document.hidden || !VS.ses || VS.ses.eng !== 'web') return;
+    const fatal = ['not-allowed', 'service-not-allowed', 'audio-capture', 'language-not-supported'];
+    if (VOICE_ERR[event.error]) voiceNote(VOICE_ERR[event.error]);
+    if (fatal.indexOf(event.error) !== -1) voiceStopUI();
+  };
+  recognition.onend = function () {
+    listening = false; VS.webDrain = false;
+    if (!voiceOn || !VS.ses || VS.ses.eng !== 'web') return;
+    if (document.hidden) return;
+    const quick = Date.now() - lastStartAt < 700;
+    failStreak = quick ? failStreak + 1 : 0;
+    scheduleRestart(quick ? Math.min(40 + failStreak * 250, 2000) : 0);
+  };
+  setInterval(() => {
+    if (voiceOn && !listening && !restartTimer && !document.hidden) startRecognition();
+  }, 3000);
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && voiceOn && VS.ses && VS.ses.eng === 'web') { failStreak = 0; scheduleRestart(300); }
+  });
+}
+function webStop(abort) {
+  clearTimeout(restartTimer); restartTimer = null;
+  if (!recognition) return;
+  if (abort || !listening) { VS.webDrain = false; try { recognition.abort(); } catch (e) { } listening = false; }
+  else { VS.webDrain = true; try { recognition.stop(); } catch (e) { } }   // berhenti biasa: kata terakhir tetap ditulis
+}
+
+// ---------- Mulai / berhenti ----------
+function voiceStopUI() {          // berhenti karena galat (bukan karena pengguna menekan petir)
+  voiceOn = false; voiceEnd(true); setVoiceUI(false);
+}
+function pickEngine() {
+  const gs = VCFG.GS_URL ? 'gs' : 'web';
+  if (VS.mode === 'pro' || VS.mode === 'fast') return 'whisper';
+  if (VS.mode === 'online') return gs;
+  if (VCFG._forceWeb) return 'web';
+  if (VCFG._forceOffline || navigator.onLine === false) return 'whisper';
+  if (VCFG.GS_URL) return 'gs';
+  if (!canPreload() && VW.st !== 'ready' && recognition) {   // data seluler: jangan mengunduh model besar diam-diam
+    if (!VS.cellNote) { VS.cellNote = 1; voiceNote('Data seluler: memakai dikte bawaan. Pilih OFFLINE bila ingin mengunduh model Whisper.'); }
+    return 'web';
+  }
+  return 'whisper';   // AUTO tanpa GS: offline (tanpa bunyi "dut")
+}
+function canPreload() {
+  const c = navigator.connection;
+  return !(c && (c.saveData || c.type === 'cellular'));
+}
+async function voiceBegin() {
+  const eng = pickEngine();
+  if (eng === 'web' && !recognition) { voiceNote('Dikte bawaan tidak ada di browser ini. Pilih mode OFFLINE.'); voiceStopUI(); return; }
+  if (eng !== 'web' && !(navigator.mediaDevices && navigator.mediaDevices.getUserMedia)) {
+    if (recognition && VS.mode !== 'pro' && VS.mode !== 'fast') { VS.ses = { id: rid(), eng: 'web', alive: true }; paintMode(); startRecognition(); return; }
+    voiceNote('Mikrofon butuh alamat https. Buka halaman ini lewat https.'); voiceStopUI(); return;
+  }
+  const ses = VS.ses = { id: rid(), eng, alive: true, ctx: null, stream: null, src: null, node: null, seg: null };
+  paintMode();
+  if (eng === 'web') { failStreak = 0; startRecognition(); return; }
+  if (!VS.ord || !VS.ord.pending) { endLive(); V.hyp = ''; V.skip = 0; }
+  ses.seg = new VSegmenter({ silMs: eng === 'whisper' ? 800 : 700, onSeg: (g) => { if (VS.ses === ses || ses.draining) segIn(ses, g); } });
+  if (eng === 'whisper') {
+    whisperLoad(modelFor()).catch((e) => {
+      voiceNote(String(e.message || e).slice(0, 140));
+      if (VS.mode === 'auto' && !VCFG.GS_URL && recognition && voiceOn && VS.ses === ses) { VCFG._forceWeb = true; voiceEnd(true); voiceBegin(); }
+    });
+    if (VW.st === 'loading') voiceNote('Menyiapkan suara offline. Pertama kali butuh unduhan sekali saja; ucapan Anda tetap ditampung.');
+  } else if (VS.mode === 'auto' && canPreload()) {
+    setTimeout(() => { if (voiceOn && VS.ses === ses && VW.st === 'idle') whisperLoad(modelFor()).catch(() => { }); }, 2500);
+  }
+  try { await micOpen(ses); }
+  catch (e) {
+    if (VS.ses !== ses) return;
+    const n = e && e.name;
+    voiceNote(n === 'NotAllowedError' || n === 'SecurityError' ? VOICE_ERR['not-allowed'] : n === 'NotFoundError' || n === 'OverconstrainedError' ? VOICE_ERR['audio-capture'] : n === 'NotReadableError' ? 'Mikrofon sedang dipakai aplikasi lain.' : n === 'NoMedia' ? 'Mikrofon butuh alamat https.' : 'Mikrofon gagal dibuka.');
+    voiceStopUI();
+  }
+}
+function voiceEnd(abort) {
+  const ses = VS.ses; VS.ses = null;
+  webStop(abort);
+  if (!ses) return;
+  ses.alive = false;
+  if (ses.seg) { ses.draining = true; ses.seg.flush(); }   // ucapan yang sedang berjalan tetap diproses dan ditulis
+  micTeardown(ses);
+  afterSeg();
+  paintMode();
+}
+
+// Menekan petir tidak mencuri fokus: keyboard tetap terbuka dan kursor tetap terlihat saat dikte.
+boltBtn.addEventListener('mousedown', (e) => e.preventDefault());
+boltBtn.addEventListener('click', () => {
+  if (voiceOn) {
+    voiceOn = false;
+    voiceEnd(false);
+    setVoiceUI(false);
+  } else {
+    voiceOn = true;
+    VCFG._forceOffline = false; VCFG._forceWeb = false;
+    voiceBegin();       // langsung dijalankan saat klik (izin mikrofon dan audio butuh sentuhan pengguna)
+    if (voiceOn) setVoiceUI(true);
+  }
+});
+if (!recognition && !(navigator.mediaDevices && navigator.mediaDevices.getUserMedia)) boltBtn.style.display = 'none';
+window.addEventListener('online', paintMode);
+window.addEventListener('offline', paintMode);
+window.addEventListener('pagehide', () => { if (VS.ses) { VS.ses.alive = false; micTeardown(VS.ses); } });
+paintMode();
+
+// ===== SAMBUNGAN KE PC: dikte_hp.bat lewat PeerJS/WebRTC (seperti guru-user) =====
+// Tulis di kolom ini, teks otomatis muncul huruf demi huruf di kolom aktif Windows. Tidak ada tombol kirim.
+// Pindah kolom di Windows (klik/Tab/Enter) = kolom di HP ikut kosong.
+const ICE = { iceServers: [
+  { urls: 'stun:stun.l.google.com:19302' }, { urls: 'stun:global.stun.twilio.com:3478' },
+  { urls: 'turn:eu-0.turn.peerjs.com:3478', username: 'peerjs', credential: 'peerjsp' },
+  { urls: 'turn:us-0.turn.peerjs.com:3478', username: 'peerjs', credential: 'peerjsp' },
+  { urls: 'turn:openrelay.metered.ca:80', username: 'openrelayproject', credential: 'openrelayproject' },
+  { urls: 'turn:openrelay.metered.ca:443', username: 'openrelayproject', credential: 'openrelayproject' },
+  { urls: 'turn:openrelay.metered.ca:443?transport=tcp', username: 'openrelayproject', credential: 'openrelayproject' }
+], sdpSemantics: 'unified-plan' };
+
+const store = {
+  get(k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch (e) { } },
+  del(k) { try { localStorage.removeItem(k); } catch (e) { } }
+};
+const AL = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+const cleanCode = (x) => String(x || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+const okCode = (x) => /^[A-Z2-9]{16}$/.test(x);
+const devName = (() => {
+  const ua = navigator.userAgent;
+  if (/iPhone|iPad/.test(ua)) return 'iPhone';
+  const m = ua.match(/Android[^;)]*;\s*([^;)]+)/);
+  return ('HP ' + (m ? m[1].replace(/\s*Build.*$/, '') : '')).trim();
+})();
+let dev = store.get('dk_dev');
+if (!dev) {
+  dev = 'hp' + Array.from(crypto.getRandomValues(new Uint8Array(12)), (b) => AL[b % 32]).join('');
+  store.set('dk_dev', dev);
+}
+
+const linkBtn = document.getElementById('linkBtn'), linkTxt = document.getElementById('linkTxt');
+const codeRow = document.getElementById('codeRow'), codeIn = document.getElementById('codeIn'), pcList = document.getElementById('pcList');
+const codeMsg = document.getElementById('codeMsg'), scanBtn = document.getElementById('scanBtn');
+const scanBox = document.getElementById('scanBox'), cam = document.getElementById('cam');
+const say = (t) => { codeMsg.textContent = t; };
+// Isi QR: DK2.<6 angka>.<40 huruf-angka acak>. Ketik biasa: 6 angka saja.
+const parsePair = (s) => { const m = String(s || '').toUpperCase().match(/DK2\.(\d{6})\.([A-Z2-9]{40,80})/); return m ? { code: m[1], sec: m[2] } : null; };
+const jget = (k, d) => { try { const v = JSON.parse(store.get(k)); return v == null ? d : v; } catch (e) { return d; } };
+// Kunci PC disimpan di pengelola sandi browser (seperti sandi web: "Simpan sandi?" lalu "Gunakan sandi"), bukan di localStorage.
+// localStorage hanya jadi cadangan bila browser tidak mendukungnya (mis. halaman dibuka dari file lokal).
+const vaultOK = !!(window.PasswordCredential && navigator.credentials && window.isSecureContext && /^https?:$/.test(location.protocol));
+// Daftar PC juga disimpan di penyimpanan halaman ini (selain pengelola sandi), supaya SEMUA PC yang pernah dipindai
+// tersambung otomatis begitu halaman dibuka. Pengelola sandi hanya mengembalikan satu PC per ketukan.
+// Mau kunci HANYA di pengelola sandi (lebih ketat, tapi PC harus dipilih satu per satu lewat tombol SANDI)? Ubah jadi false.
+const CACHE_LOCAL = true;
+const useLS = !vaultOK || CACHE_LOCAL;
+const okRec = (x) => x && /^[A-Z2-9]{20}$/.test(String(x.id)) && /^[A-Za-z0-9]{16,80}$/.test(String(x.key));
+let pcs = useLS ? jget('dk_pcs', []).filter(okRec) : [];
+const offSet = new Set(jget('dk_off', []));                               // PC yang dicentang mati (hanya id, bukan rahasia)
+let sel = new Set(pcs.map((x) => x.id).filter((i) => !offSet.has(i)));    // PC yang dipilih dipakai
+const savePcs = () => {
+  pcs.forEach((p) => { if (sel.has(p.id)) offSet.delete(p.id); else offSet.add(p.id); });
+  store.set('dk_off', JSON.stringify([...offSet]));
+  if (useLS) store.set('dk_pcs', JSON.stringify(pcs));
+};
+const LBL = { off: ['MENCARI...', '#fbbf24'], connecting: ['MENYAMBUNG...', '#fbbf24'], waiting: ['IZINKAN DI PC', '#fbbf24'], on: ['TERHUBUNG', '#4ade80'], nobat: ['.BAT PC MATI', '#fbbf24'], denied: ['DITOLAK: HAPUS & PINDAI ULANG', '#f87171'], idle: ['', '#94a3b8'] };
+const R = {};
+const rt = (id) => R[id] || (R[id] = { st: 'off', conn: null, tries: 0, epoch: 0, known: false, blocked: false, rx: 0, att: [], timer: 0, got: false, fail: 0, acc: false, needR: false, base: false, at: 0, probe: 0, tx: '', fld: '', q: false });
+let peer = null, sendT = 0, lastSend = 0, pairing = null, autoOpen = true;
+// HP punya alamat tetap di server PeerJS (nomor 0-3 bila alamat lama masih nyangkut), supaya .bat yang baru menyala bisa "mengetuk" HP ini.
+let hgen = 0; const knockAt = {}; let knockConns = 0;
+const hpId = () => 'dikte-' + dev + '-' + hgen;
+// Ketukan dari PC hanya memicu HP menyambung ke PC yang SUDAH dikenalnya; yang dipakai tetap kunci PC itu, jadi ketukan palsu tidak berguna.
+function knock(id) {
+  if (!/^[A-Z2-9]{20}$/.test(id) || !sel.has(id)) return;
+  const r = rt(id), now = Date.now();
+  if (r.acc || r.st === 'denied' || r.st === 'waiting') return;
+  if (now - (knockAt[id] || 0) < 2500) return;
+  knockAt[id] = now;
+  if (r.st === 'connecting' && now - r.at < 3500) return;
+  wake(id);
+}
+const act = () => pcs.filter((p) => sel.has(p.id));
+
+// ===== Tombol PC di atas: lihat isi kolom tiap PC, pilih PC mana yang ditulisi dari kolom ketik di bawah =====
+const wrOff = new Set(jget('dk_wroff', []));
+const isW = (id) => !wrOff.has(id);
+let focusId = '', prevE = '', hotT = 0, allEl = null;
+const pcBar = document.getElementById('pcBar'), cardEl = {};
+const mkBtn = (cls, icon) => { const b = document.createElement('button'); b.type = 'button'; b.className = cls; b.innerHTML = '<div class="h"><i class="d"></i><svg class="i"><use href="#i-' + icon + '"/></svg><span class="n"></span><svg class="i ck"><use href="#i-check"/></svg></div><div class="t"></div><div class="s"></div>'; return b; };
+const saveW = () => store.set('dk_wroff', JSON.stringify([...wrOff]));
+function focusFirst() { const p = pcs.find((x) => isW(x.id) && rt(x.id).acc); focusId = p ? p.id : ''; if (p) setField(rt(p.id).tx || ''); }
+function toggleW(id) {
+  if (wrOff.has(id)) wrOff.delete(id); else wrOff.add(id);
+  saveW();
+  if (isW(id) && rt(id).acc && (!focusId || !isW(focusId))) { focusId = id; setField(rt(id).tx || ''); }
+  else if (!isW(id) && focusId === id) focusFirst();
+  paintCards(); syncSoon();
+}
+function toggleAll() {
+  const all = pcs.every((p) => isW(p.id));
+  pcs.forEach((p) => { if (all) wrOff.add(p.id); else wrOff.delete(p.id); });
+  saveW(); focusFirst(); paintCards(); syncSoon();
+}
+function paintCards() {
+  Object.keys(cardEl).forEach((k) => { if (!pcs.some((p) => p.id === k)) { cardEl[k].remove(); delete cardEl[k]; } });
+  if (pcs.length > 1) {
+    if (!allEl) { allEl = mkBtn('pc all', 'all'); allEl.onclick = toggleAll; allEl.querySelector('.n').textContent = 'Semua PC'; }
+    if (!allEl.parentNode) pcBar.prepend(allEl);
+    const n = pcs.filter((p) => isW(p.id)).length;
+    allEl.classList.toggle('w', n === pcs.length);
+    allEl.querySelector('.s').textContent = n + ' dari ' + pcs.length + ' ditulisi';
+  } else if (allEl && allEl.parentNode) allEl.remove();
+  pcs.forEach((p) => {
+    let el = cardEl[p.id];
+    if (!el) { el = cardEl[p.id] = mkBtn('pc', 'pc'); el.onclick = () => toggleW(p.id); pcBar.appendChild(el); }
+    const r = rt(p.id), live = r.acc && r.st === 'on', w = isW(p.id), txt = (r.q ? r.fld : r.tx) || '';
+    el.querySelector('.n').textContent = p.name;
+    const t = el.querySelector('.t');
+    if (el._t !== txt) {
+      const had = el._t !== undefined; el._t = txt; t.textContent = txt.length > 600 ? '…' + txt.slice(-600) : txt; t.scrollTop = t.scrollHeight;
+      if (had && live) { t.classList.remove('fl'); void t.offsetWidth; t.classList.add('fl'); }
+    }
+    t.dataset.e = live ? (r.blocked ? 'klik kolom di PC' : (r.q ? 'kolom kosong' : 'kolom ini tidak bisa dibaca')) : '...';
+    el.querySelector('.s').textContent = !sel.has(p.id) ? 'DIMATIKAN' : !live ? (LBL[r.st] ? LBL[r.st][0] : '') : w ? 'DITULISI' : 'HANYA LIHAT';
+    el.classList.toggle('on', live); el.classList.toggle('w', w); el.classList.toggle('foc', w && focusId === p.id);
+  });
+}
+// Ketikan di kolom bawah dikirim sebagai perubahan (hapus N huruf + tambah teks) ke PC yang dipilih, jadi tiap PC tetap memakai teksnya sendiri.
+const applyD = (t, del, add) => t.slice(0, Math.max(0, t.length - del)) + add;
+function onEd() {
+  const cur = editor.textContent;
+  if (cur !== prevE) {
+    let p = 0; const m = Math.min(prevE.length, cur.length);
+    while (p < m && prevE.charCodeAt(p) === cur.charCodeAt(p)) p++;
+    const del = prevE.length - p, add = cur.slice(p);
+    pcs.forEach((q) => { const r = R[q.id]; if (r && r.acc && isW(q.id)) r.tx = applyD(r.tx || '', del, add); });
+    prevE = cur; paintCards();
+    alive.classList.add('hot'); clearTimeout(hotT); hotT = setTimeout(() => alive.classList.remove('hot'), 350);
+  }
+  syncSoon();
+}
+
+// ===== Sandi tersimpan (pengelola sandi browser) =====
+const pwOf = (r) => r.id + '.' + r.key;
+const userOf = (r) => r.name + ' (' + r.id.slice(0, 4) + ')';
+const fromCred = (c) => {
+  const m = /^([A-Z2-9]{20})\.([A-Za-z0-9]{16,80})$/.exec(String((c && c.password) || ''));
+  if (!m) return null;
+  const nm = String((c && (c.id || c.name)) || 'Windows').replace(/\s*\([A-Z2-9]{4}\)\s*$/, '').slice(0, 40) || 'Windows';
+  return { id: m[1], name: nm, key: m[2] };
+};
+function addPc(rec) {
+  const i = pcs.findIndex((x) => x.id === rec.id);
+  if (i >= 0) pcs[i] = rec; else pcs.push(rec);
+  if (!offSet.has(rec.id)) sel.add(rec.id);
+}
+function formSave(user, pw) {   // cadangan untuk browser tanpa Credential API (https saja)
+  try {
+    let fr = document.getElementById('vSink');
+    if (!fr) { fr = document.createElement('iframe'); fr.id = 'vSink'; fr.name = 'vSink'; fr.tabIndex = -1; fr.style.cssText = 'position:fixed;left:0;top:0;width:1px;height:1px;opacity:0;border:0;pointer-events:none'; document.body.appendChild(fr); }
+    const f = document.createElement('form'); f.method = 'post'; f.action = 'about:blank'; f.target = 'vSink'; f.setAttribute('autocomplete', 'on');
+    f.style.cssText = 'position:fixed;left:0;top:0;width:1px;height:1px;opacity:0;pointer-events:none';
+    const u = document.createElement('input'); u.type = 'text'; u.name = 'username'; u.setAttribute('autocomplete', 'username'); u.value = user;
+    const p = document.createElement('input'); p.type = 'password'; p.name = 'password'; p.setAttribute('autocomplete', 'new-password'); p.value = pw;
+    f.append(u, p); document.body.appendChild(f); f.submit(); setTimeout(() => f.remove(), 1500);
+  } catch (e) { }
+}
+function vaultSave(rec) {
+  if (vaultOK) { try { return navigator.credentials.store(new PasswordCredential({ id: userOf(rec), name: rec.name, password: pwOf(rec) })).catch(() => { }); } catch (e) { } }
+  else if (location.protocol === 'https:') formSave(userOf(rec), pwOf(rec));
+  return Promise.resolve();
+}
+async function useSaved(mode) {
+  if (!vaultOK) return false;
+  try {
+    const c = await navigator.credentials.get({ password: true, mediation: mode || 'optional' });
+    const rec = c && c.type === 'password' ? fromCred(c) : null;
+    if (!rec) { say(pcs.length ? 'Pilih PC yang dipakai. Ketuk SANDI untuk PC lain, atau pindai QR untuk PC baru.' : 'Ketuk SANDI untuk memakai PC tersimpan, atau pindai QR di layar PC (cukup sekali).'); return false; }
+    addPc(rec); savePcs(); paintList(); paintChip(); wake(rec.id);
+    say('Memakai: ' + rec.name + '. Ketuk SANDI untuk memakai PC lain.');
+    return true;
+  } catch (e) { say('Sandi tersimpan tidak bisa dibuka. Ketuk SANDI untuk mencoba lagi, atau pindai QR.'); return false; }
+}
+async function migrateLegacy() {   // versi lama menyimpan kunci di localStorage: pindahkan ke pengelola sandi
+  if (!vaultOK || useLS) return;
+  const old = jget('dk_pcs', []).filter(okRec);
+  if (!old.length) return;
+  for (const r of old) {
+    r.name = String(r.name || 'Windows').slice(0, 40);
+    addPc(r); paintList(); paintChip(); wake(r.id);
+    await vaultSave(r); await new Promise((ok) => setTimeout(ok, 900));
+  }
+  savePcs(); store.del('dk_pcs');
+}
+const vUser = document.getElementById('vUser'), vPass = document.getElementById('vPass'), vForm = document.getElementById('vForm');
+vForm.hidden = vaultOK;   // isian sandi biasa hanya untuk browser tanpa Credential API
+const fillVault = () => {
+  const rec = fromCred({ id: vUser.value, password: vPass.value }); if (!rec) return;
+  vUser.value = ''; vPass.value = ''; addPc(rec); savePcs(); paintList(); paintChip(); wake(rec.id);
+};
+vPass.addEventListener('input', fillVault); vPass.addEventListener('change', fillVault);
+document.getElementById('pwBtn').addEventListener('click', () => { if (vaultOK) useSaved('optional'); else { vUser.focus(); say('Ketuk kolom sandi tersimpan, pilih PC.'); } });
+
+function paintChip() {
+  const a = act(), on = a.filter((p) => rt(p.id).acc && rt(p.id).st !== 'nobat').length;
+  let t, c;
+  if (!pcs.length) { t = pairing ? 'MENYAMBUNG...' : 'SAMBUNGKAN PC'; c = pairing ? '#fbbf24' : '#94a3b8'; }
+  else if (!a.length) { t = 'PILIH PC'; c = '#94a3b8'; }
+  else if (on && a.every((p) => !rt(p.id).acc || rt(p.id).blocked)) { t = 'KLIK KOLOM DI PC'; c = '#00f3ff'; }
+  else { t = on + '/' + a.length + ' PC TERHUBUNG'; c = on === a.length ? '#4ade80' : on ? '#fbbf24' : '#94a3b8'; }
+  linkTxt.textContent = t; linkBtn.style.color = c;
+}
+function paintList() {
+  paintCards();
+  pcList.textContent = '';
+  const mk = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt) e.textContent = txt; return e; };
+  if (pcs.length > 1) {
+    const row = mk('label', 'pcrow'), cb = mk('input'); cb.type = 'checkbox'; cb.checked = act().length === pcs.length;
+    cb.onchange = () => { pcs.forEach((p) => { if (cb.checked) { sel.add(p.id); wake(p.id); } else { sel.delete(p.id); dropPc(p.id); } }); savePcs(); paintChip(); paintList(); };
+    row.append(cb, mk('span', 'pcn', 'Semua PC')); pcList.appendChild(row);
+  }
+  pcs.forEach((p) => {
+    const r = rt(p.id), on = sel.has(p.id), row = mk('label', 'pcrow'), cb = mk('input');
+    cb.type = 'checkbox'; cb.checked = on;
+    cb.onchange = () => { if (cb.checked) { sel.add(p.id); wake(p.id); } else { sel.delete(p.id); dropPc(p.id); } savePcs(); paintChip(); paintList(); };
+    const s = mk('span', 'pcs', on ? LBL[r.st][0] : ''); s.style.color = LBL[r.st][1];
+    const x = mk('button', 'pcx', '×'); x.type = 'button'; x.onclick = (e) => { e.preventDefault(); forget(p.id); };
+    row.append(cb, mk('span', 'pcn', p.name), s, x); pcList.appendChild(row);
+  });
+}
+function forget(id) {
+  const p = pcs.find((x) => x.id === id);
+  if (!p || !confirm('Lepas "' + p.name + '" dari halaman ini? (Sandinya tetap ada di pengelola sandi browser; hapus di sana bila perlu.)')) return;
+  dropPc(id); pcs = pcs.filter((x) => x.id !== id); sel.delete(id); delete R[id]; savePcs(); paintChip(); paintList();
+}
+function closeAtt(r) { r.att.forEach((o) => { try { o.close(); } catch (e) { } }); r.att = []; }
+function dropConn(r) { const c = r.conn; r.conn = null; try { if (c) c.close(); } catch (e) { } }
+function dropPc(id) { const r = rt(id); clearTimeout(r.timer); closeAtt(r); dropConn(r); r.acc = false; r.st = 'idle'; }
+function wake(id) { const r = rt(id); r.tries = 0; if (r.st === 'denied') r.st = 'off'; connectPc(id); }
+
+// PC hilang / putus: terus mencari sendiri, tanpa perlu menjalankan ulang apa pun.
+function lost(id) {
+  const r = R[id]; if (!r) return;
+  clearTimeout(r.timer); closeAtt(r); r.conn = null; r.acc = false;
+  if (!sel.has(id) || r.st === 'denied') { if (r.st !== 'denied') r.st = 'idle'; paintList(); paintChip(); return; }
+  r.st = 'off'; r.tries++; paintList(); paintChip();
+  r.timer = setTimeout(() => connectPc(id), Math.min(600 + r.tries * 400, 3000));
+}
+// Alamat PC = ID tetap + nomor 0-3 (PC memakai nomor bebas pertama). Keempatnya dicoba bersamaan, yang menjawab duluan dipakai.
+function connectPc(id) {
+  const pc = pcs.find((x) => x.id === id); if (!pc || !sel.has(id)) return;
+  const r = rt(id); if (r.st === 'denied' || r.acc || r.st === 'waiting') return;
+  clearTimeout(r.timer); closeAtt(r); dropConn(r);
+  r.st = 'connecting'; r.got = false; r.fail = 0; r.known = false; paintList(); paintChip();
+  r.at = Date.now();
+  const p = getPeer(); if (!p.open) { r.timer = setTimeout(() => connectPc(id), 700); return; }
+  r.att = [0, 1, 2, 3].map((g) => {
+    const c = p.connect('dikte-' + id + '-' + g, { reliable: true });
+    c.on('open', () => {
+      if (r.got || !sel.has(id)) { try { c.close(); } catch (e) { } return; }
+      r.got = true; clearTimeout(r.timer);
+      r.att.forEach((o) => { if (o !== c) try { o.close(); } catch (e) { } }); r.att = [];
+      r.conn = c; r.rx = Date.now(); c.send({ t: 'hello', dev, name: devName, key: pc.key });
+      r.timer = setTimeout(() => { if (!r.acc && r.conn === c) { dropConn(r); lost(id); } }, 12000);
+    });
+    c.on('data', (m) => { if (c === r.conn) onMsg(id, m); });
+    c.on('close', () => { if (c === r.conn) { r.conn = null; lost(id); } });
+    c.on('error', () => { });
+    return c;
+  });
+  r.timer = setTimeout(() => { if (!r.got) lost(id); }, 9000);
+}
+function onSt(id, m) {
+  const r = rt(id), e = Number(m.e) || 0, was = r.st;
+  r.blocked = !!m.b; r.q = m.q === true; r.st = 'on'; if (typeof m.f === 'string') r.fld = m.f;
+  if (was !== 'on') paintList(); paintChip();
+  if (!r.known || e !== r.epoch) {   // kolom di Windows berubah/pindah: isi PC ini diambil dari Windows
+    const first = !r.known; r.known = true; r.epoch = e; r.tx = r.fld || '';
+    if (isW(id) && (!first || !focusId || !R[focusId] || !R[focusId].acc)) { focusId = id; setField(r.tx); }
+    if (first) syncSoon();
+  }
+  paintCards();
+}
+function onMsg(id, m) {
+  const r = rt(id); r.rx = Date.now();
+  if (!m || typeof m !== 'object') return;
+  if (m.t === 'wait') { r.st = 'waiting'; paintList(); paintChip(); }
+  else if (m.t === 'no') { clearTimeout(r.timer); r.acc = false; r.st = 'denied'; dropConn(r); paintList(); paintChip(); say('Izin PC dicabut. Hapus PC itu dari daftar lalu pindai QR lagi.'); }
+  else if (m.t === 'ok') {
+    clearTimeout(r.timer); r.acc = true; r.st = 'on'; r.tries = 0; r.known = false; r.epoch = -1; paintList(); paintChip(); sendTo(id);
+    if (autoOpen && !codeRow.hidden) setTimeout(() => { if (autoOpen) openCode(false); }, 2500);
+  }
+  else if (m.t === 'off') { r.st = 'nobat'; paintList(); paintChip(); }
+  else if (m.t === 'st') onSt(id, m);
+}
+
+function getPeer() {
+  if (peer && !peer.destroyed) return peer;
+  const p = peer = new Peer(hpId(), { config: ICE });
+  p.on('connection', (c) => {
+    if (knockConns >= 8) { try { c.close(); } catch (e) { } return; }
+    knockConns++; let done = false, freed = false;
+    const free = () => { if (!freed) { freed = true; knockConns--; } };
+    c.on('data', (m) => { if (done || !m || m.t !== 'knock') return; done = true; knock(String(m.pc || '')); setTimeout(() => { try { c.close(); } catch (e) { } }, 300); });
+    c.on('close', free); c.on('error', () => { });
+    setTimeout(() => { try { c.close(); } catch (e) { } free(); }, 5000);
+  });
+  p.on('open', () => { if (p !== peer) return; pcs.forEach((x) => connectPc(x.id)); if (pairing) dialPair(); });
+  p.on('disconnected', () => { try { if (p === peer && !p.destroyed) p.reconnect(); } catch (e) { } });
+  p.on('close', () => { if (p === peer) { peer = null; setTimeout(getPeer, 800); } });
+  p.on('error', (e) => {
+    if (p !== peer) return;
+    if (e && e.type === 'unavailable-id') { hgen = (hgen + 1) % 4; try { p.destroy(); } catch (x) { } peer = null; setTimeout(getPeer, hgen ? 100 : 3000); return; }
+    if (e && e.type === 'peer-unavailable') {
+      const m = /dikte-(?:p(\d{6})|([A-Z2-9]+)-\d)/.exec(String(e.message));
+      if (m && m[1] && pairing && pairing.code === m[1]) pairFail();
+      else if (m && m[2]) { const r = R[m[2]]; if (r && !r.got && ++r.fail >= 4) lost(m[2]); }
+      return;
+    }
+    try { p.destroy(); } catch (x) { }
+    peer = null; setTimeout(getPeer, 1500);
+  });
+  return p;
+}
+
+// ===== Tambah PC baru: QR / 6 angka. Berhasil = PC tersimpan di HP ini. =====
+function pairFail() {
+  const q = pairing; if (!q) return;
+  clearTimeout(q.t); try { if (q.c) q.c.close(); } catch (e) { }
+  if (++q.tries <= 2) { q.t = setTimeout(dialPair, 600); return; }
+  pairing = null; say('Kode salah, sudah dipakai, atau PC belum siap. Cek layar PC lalu coba lagi.'); paintChip();
+}
+function dialPair() {
+  const q = pairing; if (!q) return;
+  const p = getPeer(); if (!p.open) return;
+  clearTimeout(q.t); try { if (q.c) q.c.close(); } catch (e) { }
+  const c = q.c = p.connect('dikte-p' + q.code, { reliable: true });
+  c.on('open', () => { if (pairing === q) c.send({ t: 'hello', dev, name: devName, sec: q.sec }); });
+  c.on('data', (m) => {
+    if (q.adopt) { onMsg(q.adopt, m); return; }
+    if (pairing !== q || !m) return;
+    if (m.t === 'wait') say('Izinkan di layar PC...');
+    else if (m.t === 'no') { clearTimeout(q.t); pairing = null; say('Ditolak PC atau kode sudah dipakai. Minta kode baru di layar PC.'); paintChip(); }
+    else if (m.t === 'paired' && m.pc && m.key) {
+      clearTimeout(q.t);
+      const rec = { id: String(m.pc), name: String(m.name || 'Windows').slice(0, 40), key: String(m.key) };
+      offSet.delete(rec.id); addPc(rec); sel.add(rec.id); savePcs(); vaultSave(rec);   // muncul "Simpan sandi?" di browser
+      const r = rt(rec.id); clearTimeout(r.timer); closeAtt(r); dropConn(r);
+      r.conn = c; r.got = true; r.st = 'connecting'; r.rx = Date.now(); r.known = false; r.acc = false;
+      q.adopt = rec.id; pairing = null; say('Tersimpan: ' + rec.name + '. Selanjutnya tersambung otomatis.'); paintList(); paintChip();
+    }
+  });
+  c.on('close', () => { if (q.adopt) { const r = rt(q.adopt); if (r.conn === c) { r.conn = null; lost(q.adopt); } } });
+  c.on('error', () => { });
+  q.t = setTimeout(() => { if (pairing === q) pairFail(); }, 9000);
+}
+function startPair(x) {
+  stopScan();
+  if (typeof Peer === 'undefined') { say('PeerJS gagal dimuat. Periksa internet lalu muat ulang.'); return; }
+  pairing = { code: x.code, sec: x.sec, tries: 0, t: 0, c: null, adopt: '' }; codeIn.value = '';
+  say('Menyambung...'); paintChip();
+  const p = getPeer(); if (p.open) dialPair();
+}
+
+// ===== Pindai QR (kamera): BarcodeDetector bila ada, kalau tidak jsQR =====
+let stream = null, scanning = false;
+function stopScan() {
+  scanning = false;
+  if (stream) { stream.getTracks().forEach((t) => t.stop()); stream = null; }
+  cam.srcObject = null; scanBox.hidden = true;
+}
+function loadJsQr() {
+  return new Promise((ok, no) => {
+    if (window.jsQR) return ok();
+    const s = document.createElement('script');
+    s.src = 'https://cdnjs.cloudflare.com/ajax/libs/jsQR/1.4.0/jsQR.min.js';
+    s.onload = ok; s.onerror = no; document.head.appendChild(s);
+  });
+}
+async function scan() {
+  if (scanning) { stopScan(); say('Pemindaian dibatalkan.'); return; }
+  say('Membuka kamera...');
+  // Resolusi 1280x720 (bukan bawaan 640x480): QR di layar PC tampak kecil dari jarak ~25 cm. Bila ditolak, turun ke permintaan yang lebih longgar.
+  const tries = [
+    { video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 }, height: { ideal: 720 } } },
+    { video: { facingMode: { ideal: 'environment' } } },
+    { video: true }
+  ];
+  stream = null;
+  for (const c of tries) {
+    try { stream = await navigator.mediaDevices.getUserMedia(c); break; }
+    catch (e) { stream = null; if (e && (e.name === 'NotAllowedError' || e.name === 'SecurityError' || e.name === 'NotFoundError')) break; }
+  }
+  if (!stream) { say('Kamera tidak diizinkan. Ketik kode 6 angka saja.'); return; }
+  try {   // fokus otomatis terus-menerus: QR di layar sering buram bila fokus terkunci
+    const tr = stream.getVideoTracks()[0], caps = tr && tr.getCapabilities ? tr.getCapabilities() : null;
+    if (caps && caps.focusMode && caps.focusMode.indexOf('continuous') >= 0) tr.applyConstraints({ advanced: [{ focusMode: 'continuous' }] }).catch(() => { });
+  } catch (e) { }
+  cam.srcObject = stream; scanBox.hidden = false; scanning = true;
+  try { await cam.play(); } catch (e) { }
+  let det = null;
+  if ('BarcodeDetector' in window) { try { det = new BarcodeDetector({ formats: ['qr_code'] }); } catch (e) { det = null; } }
+  if (!det) { try { await loadJsQr(); } catch (e) { stopScan(); say('Pemindai QR tidak tersedia. Ketik kode 6 angka.'); return; } }
+  say('Arahkan kamera ke QR di layar PC.');
+  const t0 = Date.now(); let n = 0, hinted = false, fails = 0;
+  const cv = document.createElement('canvas'), cx = cv.getContext('2d', { willReadFrequently: true });
+  // Putaran bergantian. Layar PC yang meregang (QR tampak gepeng ~100:90) ikut meregangkan gambar kamera; peregangan 0.9 / 1.11 meluruskannya lagi.
+  // jsQR: sisi terpanjang 960 px (dulu 480: modul QR hanya ~2 piksel dari jarak biasa), 560 / 720 mengurangi buram. BarcodeDetector: mayoritas langsung dari video (null).
+  const PJ = [[960, 1], [560, 1], [960, 0.9], [720, 1], [960, 1.11]], PB = [null, null, [960, 0.9], null, [960, 1.11]];
+  const frame = (w, sx) => {
+    const vw = cam.videoWidth, vh = cam.videoHeight; if (!vw || !vh) return false;
+    const k = Math.min(1, w / Math.max(vw * sx, vh));
+    cv.width = Math.max(64, Math.round(vw * k * sx)); cv.height = Math.max(64, Math.round(vh * k));
+    cx.drawImage(cam, 0, 0, cv.width, cv.height); return true;
+  };
+  const tick = async () => {
+    if (!scanning) return;
+    let txt = '';
+    const ps = (det ? PB : PJ)[n++ % 5];
+    try {
+      if (det) {
+        let r = [];
+        if (!ps) r = await det.detect(cam);                       // langsung dari video, resolusi asli
+        else if (frame(ps[0], ps[1])) r = await det.detect(cv);
+        fails = 0; if (r.length) txt = r[0].rawValue;
+      } else if (frame(ps[0], ps[1])) {
+        const im = cx.getImageData(0, 0, cv.width, cv.height), q = window.jsQR(im.data, im.width, im.height, { inversionAttempts: 'dontInvert' });
+        if (q) txt = q.data;
+      }
+    } catch (e) {
+      if (det && cam.videoWidth && ++fails >= 5) { det = null; loadJsQr().catch(() => { }); }   // BarcodeDetector rusak di perangkat ini: pindah ke jsQR
+    }
+    const x = txt && parsePair(txt);
+    if (x) { startPair(x); return; }
+    if (txt) say('QR itu bukan dari Dikte HP.');
+    else if (!hinted && Date.now() - t0 > 8000) { hinted = true; say('Belum terbaca. Coba jarak sekitar 25 cm, naikkan kecerahan layar PC, atau ketik kode 6 angka.'); }
+    setTimeout(tick, 120);
+  };
+  tick();
+}
+
+function openCode(show, focus) {
+  codeRow.hidden = !show;
+  if (!show) stopScan(); else { paintList(); if (focus) { codeIn.value = ''; codeIn.focus(); } }
+}
+codeIn.addEventListener('input', () => {
+  const v = codeIn.value.replace(/\D/g, '').slice(0, 6);
+  codeIn.value = v;
+  if (v.length === 6) startPair({ code: v, sec: '' });
+});
+scanBtn.addEventListener('click', scan);
+linkBtn.addEventListener('click', () => { autoOpen = false; openCode(codeRow.hidden, !pcs.length); });
+
+// ===== Cermin teks ke semua PC terpilih =====
+function setField(t) {   // isi kolom dari Windows tampil di HP
+  V.live = null; V.skip = toWords(V.hyp, 1e9).length;
+  editor.textContent = t || ''; prevE = editor.textContent; syncEmpty();
+  try { rememberPoint(editor, editor.childNodes.length); if (document.activeElement === editor) { const r = document.createRange(), g = window.getSelection(); r.selectNodeContents(editor); r.collapse(false); g.removeAllRanges(); g.addRange(r); } } catch (e) { }
+  scheduleStar(false);
+}
+function clearField() {
+  V.live = null; V.skip = toWords(V.hyp, 1e9).length;
+  editor.textContent = ''; prevE = ''; pcs.forEach((q) => { const r = R[q.id]; if (r && r.acc && isW(q.id)) r.tx = ''; }); syncEmpty(); scheduleStar(false); syncSoon(); paintCards();
+}
+function sendTo(id) {
+  const r = R[id]; if (!r || !r.acc || !r.conn || !r.conn.open) return;
+  try { r.conn.send({ t: 's', e: r.epoch, x: r.tx || '', on: isW(id) }); } catch (e) { }
+}
+function sendAll() { lastSend = performance.now(); Object.keys(R).forEach(sendTo); }
+function syncSoon() { if (sendT) return; sendT = setTimeout(() => { sendT = 0; sendAll(); }, Math.max(0, 25 - (performance.now() - lastSend))); }
+new MutationObserver(onEd).observe(editor, { childList: true, characterData: true, subtree: true });
+// Detak 1,5 detik. Pengawas: PC yang diam > 5 detik dianggap hilang lalu dicari lagi otomatis; peer yang mati dibuat ulang;
+// PC yang macet di status mencari > 14 detik dicoba ulang. Semua jalan sendiri, tanpa perlu menjalankan ulang apa pun.
+let lastBeat = Date.now(), peerBad = 0;
+function health(now) {
+  if (!peer || peer.destroyed) { peer = null; getPeer(); return; }
+  if (peer.open) peerBad = 0;
+  else {
+    if (peer.disconnected) { try { peer.reconnect(); } catch (e) { } }
+    if (!peerBad) peerBad = now;
+    else if (now - peerBad > 8000) { peerBad = 0; const o = peer; peer = null; try { o.destroy(); } catch (e) { } getPeer(); }
+  }
+  pcs.forEach((p) => { const r = rt(p.id); if (sel.has(p.id) && !r.acc && r.st !== 'denied' && r.st !== 'waiting' && now - r.at > 14000) connectPc(p.id); });
+}
+// Kembali dari aplikasi lain / layar mati / jaringan pulih: uji sambungan; mati = langsung cari ulang.
+function revive() {
+  if (document.hidden) return;
+  const now = Date.now();
+  if (peer && !peer.destroyed && !peer.open && peer.disconnected) { try { peer.reconnect(); } catch (e) { } }
+  pcs.forEach((p) => {
+    const r = rt(p.id); if (!sel.has(p.id) || r.st === 'denied') return;
+    if (r.acc) { r.probe = now; sendTo(p.id); setTimeout(() => { if (r.acc && r.rx < r.probe) { dropConn(r); lost(p.id); } }, 2500); }
+    else { r.tries = 0; connectPc(p.id); }
+  });
+}
+setInterval(() => {
+  const now = Date.now(), gap = now - lastBeat; lastBeat = now;
+  sendAll();
+  if (document.hidden) return;
+  if (gap > 3500) { revive(); return; }   // baru bangun dari tidur/latar belakang: jangan salah menilai sambungan sehat sebagai mati
+  health(now);
+  pcs.forEach((p) => { const r = R[p.id]; if (r && r.acc && now - r.rx > 5000) { dropConn(r); lost(p.id); } });
+}, 1500);
+setInterval(() => { if (!document.hidden) sendAll(); }, 600);   // perubahan kolom Windows cepat sampai ke HP
+document.addEventListener('visibilitychange', revive);
+window.addEventListener('online', revive);
+window.addEventListener('pageshow', revive);
+window.addEventListener('focus', revive);
+
+const clearBtn = document.getElementById('clearBtn');
+clearBtn.addEventListener('mousedown', (e) => e.preventDefault());
+clearBtn.addEventListener('click', clearField);   // hapus semua teks (di semua PC terpilih ikut terhapus)
+
+// Ikon unduh tersembunyi: ketuk tulisan MFA 5x dalam 3 detik, ikon muncul 8 detik. Mengunduh salinan halaman ini.
+const dlBtn = document.getElementById('dlBtn');
+let mt = [];
+document.querySelector('.mfa-float').addEventListener('click', () => {
+  const n = Date.now(); mt = mt.filter((t) => n - t < 3000); mt.push(n);
+  if (mt.length >= 5) { mt = []; dlBtn.classList.add('show'); setTimeout(() => dlBtn.classList.remove('show'), 8000); }
+});
+dlBtn.addEventListener('click', async () => {
+  let t = '';
+  try { const r = await fetch(location.href.split('#')[0], { cache: 'force-cache' }); if (r.ok) t = await r.text(); } catch (e) { }
+  if (!t) {   // salinan bersih: tanpa teks ketikan, daftar PC, atau sandi
+    const d = document.documentElement.cloneNode(true), q = (x) => d.querySelector(x);
+    ['#promptInput', '#pcList', '#codeMsg'].forEach((x) => { const e = q(x); if (e) e.textContent = ''; });
+    d.querySelectorAll('.fx-mini,#vSink').forEach((e) => e.remove());
+    t = '<!DOCTYPE html>\n' + d.outerHTML;
+  }
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([t], { type: 'text/html' })); a.download = 'KetikanCerdas.html';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000); dlBtn.classList.remove('show');
+});
+
+(function init() {
+  const x = parsePair(location.hash);
+  if (location.hash) { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { } }
+  if (pcs.length) say('Pilih PC yang dipakai. Tambah PC: pindai QR atau ketik 6 angka.');
+  else if (vaultOK) say('Memuat sandi tersimpan... atau pindai QR di layar PC (cukup sekali).');
+  paintChip(); openCode(true, false);
+  if (typeof Peer === 'undefined') { say('PeerJS gagal dimuat. Periksa internet lalu muat ulang.'); return; }
+  pcs.forEach((p) => { if (sel.has(p.id)) rt(p.id).st = 'connecting'; });
+  paintList(); getPeer();
+  if (x) startPair(x);
+  if (vaultOK) migrateLegacy().then(() => { if (!pcs.length || !pcs.some((p) => sel.has(p.id))) setTimeout(() => useSaved('optional'), 350); });
+})();
+</script>
+<script>
+// ===== LAYAR PC (hanya melihat): HP ini jadi perangkat guru ke-2/3/4, murid = PC yang membuka user.html =====
+// Memakai alamat guru cadangan (g3, g2, g1) supaya alamat utama NET.0 tetap untuk guru.html.
+(function () {
+  'use strict';
+  const NET = '1', PFX = 'alikelas', MAXSLOT = 99;           // samakan dengan user.html & guru.html
+  const KUNCI = '6ab50af2b0cf4bf02843b43735b0c620';           // sama persis dengan KUNCI di user.html & guru.html
+  const TIDS = ['g3', 'g2', 'g1'].map((x) => PFX + '-' + NET + '-' + x);
+  const ICE = { iceServers: [
+    { urls: 'stun:stun.l.google.com:19302' },
+    { urls: 'stun:global.stun.twilio.com:3478' },
+    { urls: 'turn:eu-0.turn.peerjs.com:3478', username: 'peerjs', credential: 'peerjsp' },
+    { urls: 'turn:us-0.turn.peerjs.com:3478', username: 'peerjs', credential: 'peerjsp' },
+    { urls: 'turn:openrelay.metered.ca:80', username: 'openrelayproject', credential: 'openrelayproject' },
+    { urls: 'turn:openrelay.metered.ca:443', username: 'openrelayproject', credential: 'openrelayproject' },
+    { urls: 'turn:openrelay.metered.ca:443?transport=tcp', username: 'openrelayproject', credential: 'openrelayproject' }
+  ], sdpSemantics: 'unified-plan' };
+
+  const $ = (i) => document.getElementById(i);
+  const wall = $('layWall'), btn = $('layBtn'), txt = $('layTxt'), box = $('alive');
+  const root = document.documentElement;
+  const S = new Map();                                        // id murid -> { id, n, conn, ok, call, stream, tile, vid }
+  let on = false, peer = null, idx = 0, timer = null, bigId = '', fsOwn = false, state = 'off', note = '';
+  on = true; try { on = localStorage.getItem('dk_layar') !== '0'; } catch (e) { }
+  const save = () => { try { localStorage.setItem('dk_layar', on ? '1' : '0'); } catch (e) { } };
+
+  const slotNum = (id) => {
+    const pre = PFX + '-' + NET + '-';
+    if (!id || id.indexOf(pre) !== 0) return 0;
+    const t = id.slice(pre.length), n = parseInt(t, 10);
+    return (String(n) === t && n >= 1 && n <= MAXSLOT) ? n : 0;
+  };
+  const getS = (id) => { let s = S.get(id); if (!s) { s = { id, n: slotNum(id), conn: null, ok: false, call: null, stream: null, tile: null, vid: null }; S.set(id, s); } return s; };
+  const shown = () => [...S.values()].filter((s) => s.stream && s.tile).sort((a, b) => a.n - b.n);
+
+  function paint() {
+    const ok = [...S.values()].filter((s) => s.ok).length, sh = [...S.values()].filter((s) => s.stream).length;
+    let t, c = '';
+    if (!on) t = 'LAYAR: MATI';
+    else if (state === 'open') { t = 'LAYAR: ' + ok + ' PC · ' + sh + ' TAMPIL'; c = ' layon'; }
+    else { t = 'LAYAR: ' + (note || 'MENYAMBUNG...'); c = ' laywait'; }
+    txt.textContent = t;
+    btn.className = 'link-chip' + c;
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+  }
+
+  // Susunan: paling banyak 3 layar per baris, baris dibuat seimbang (4 = 2+2, 6 = 3+3, 5 = 3+2).
+  function layout() {
+    const list = shown(), n = list.length;
+    const rows = Math.ceil(n / 3) || 1, cols = Math.ceil(n / rows) || 1, span = 6 / cols;
+    wall.style.setProperty('--cols', cols); wall.style.setProperty('--rows', rows);
+    list.forEach((s, i) => { if (wall.children[i] !== s.tile) wall.insertBefore(s.tile, wall.children[i] || null); });
+    list.forEach((s, i) => {       // grid 6 kolom: baris terakhir yang kurang ditaruh di tengah (5 = 3 + 2)
+      const r = Math.floor(i / cols), j = i % cols, inRow = r === rows - 1 ? n - r * cols : cols;
+      s.tile.style.gridColumn = (1 + (6 - inRow * span) / 2 + j * span) + ' / span ' + span;
+      s.tile.style.gridRow = String(r + 1);
+    });
+    document.body.classList.toggle('lay-on', n > 0);
+    if (!n) closeBig();
+    paint();
+  }
+
+  // Tangkap satu bingkai video pada resolusi ASLI kiriman PC (videoWidth x videoHeight), disimpan PNG tanpa kompresi hilang.
+  const snapNote = (t) => { try { if (typeof voiceNote === 'function') voiceNote(t); } catch (e) { } };
+  function snap(s) {
+    const v = s && s.vid;
+    if (!v || !v.videoWidth || !v.videoHeight) { snapNote('Belum ada gambar dari PC itu.'); return; }
+    const w = v.videoWidth, h = v.videoHeight, c = document.createElement('canvas');
+    c.width = w; c.height = h;
+    const x = c.getContext('2d'); x.imageSmoothingEnabled = false; x.drawImage(v, 0, 0, w, h);
+    const d = new Date(), z = (n) => String(n).padStart(2, '0');
+    const name = 'layar-murid-' + NET + '.' + s.n + '-' + d.getFullYear() + z(d.getMonth() + 1) + z(d.getDate()) + '-' + z(d.getHours()) + z(d.getMinutes()) + z(d.getSeconds()) + '.png';
+    c.toBlob((b) => {
+      if (!b) { snapNote('Gagal menangkap layar.'); return; }
+      const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = name; a.style.display = 'none';
+      document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 30000);
+      if (s.tile) { s.tile.classList.remove('flash'); void s.tile.offsetWidth; s.tile.classList.add('flash'); }
+      snapNote('Tersimpan: ' + w + ' x ' + h + ' px (ukuran asli)');
+    }, 'image/png');
+  }
+
+  $('snapF').addEventListener('click', (e) => {
+    e.stopPropagation();
+    const list = shown(); if (!list.length) { snapNote('Belum ada layar PC.'); return; }
+    const t = bigId ? list.filter((s) => s.id === bigId) : list;   // layar besar: yang itu saja; selain itu: semua layar yang tampil
+    t.forEach((s, i) => setTimeout(() => snap(s), i * 400));
+  });
+
+  function mkTile(s) {
+    const t = document.createElement('div'); t.className = 'laytile';
+    const v = document.createElement('video');
+    v.autoplay = true; v.muted = true; v.playsInline = true;
+    v.setAttribute('playsinline', ''); v.setAttribute('muted', '');
+    const cap = document.createElement('div'); cap.className = 'lc';
+    cap.innerHTML = '<i></i><span></span>'; cap.lastChild.textContent = 'Murid ' + NET + '.' + s.n;
+    const tools = document.createElement('div'); tools.className = 'laytools';
+    const mk = (ch, fn, label) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = ch; b.setAttribute('aria-label', label); b.onclick = (e) => { e.stopPropagation(); fn(); }; tools.appendChild(b); };
+    mk('‹', () => step(-1), 'Layar sebelumnya');
+    mk('›', () => step(1), 'Layar berikutnya');
+    mk('✕', closeBig, 'Tutup layar penuh');
+    t.append(v, cap, tools);
+    t.onclick = () => { if (!t.classList.contains('big')) openBig(s.id); };
+    s.tile = t; s.vid = v;
+  }
+  function show(s) {
+    if (!s.tile) mkTile(s);
+    s.vid.srcObject = s.stream;
+    const p = s.vid.play(); if (p && p.catch) p.catch(() => { });
+    layout();
+  }
+  function hide(s) {
+    if (s.tile) { if (bigId === s.id) closeBig(); s.tile.remove(); s.tile = null; s.vid = null; }
+    layout();
+  }
+
+  // Satu layar penuh (layar HP penuh + halaman penuh); kolom ketik tetap mengambang di bawah tengah.
+  function openBig(id) {
+    const s = S.get(id); if (!s || !s.tile) return;
+    if (bigId && bigId !== id) { const o = S.get(bigId); if (o && o.tile) o.tile.classList.remove('big'); }
+    bigId = id; s.tile.classList.add('big'); document.body.classList.add('lay-big');
+    if (!document.fullscreenElement && root.requestFullscreen) {
+      try { root.requestFullscreen().then(() => { fsOwn = true; }).catch(() => { }); } catch (e) { }
+    }
+  }
+  function closeBig() {
+    if (bigId) { const o = S.get(bigId); if (o && o.tile) o.tile.classList.remove('big'); }
+    bigId = ''; document.body.classList.remove('lay-big');
+    const was = fsOwn; fsOwn = false;
+    if (was && document.fullscreenElement) { try { document.exitFullscreen(); } catch (e) { } }
+  }
+  function step(d) {
+    const list = shown(); if (list.length < 2) return;
+    let i = list.findIndex((s) => s.id === bigId); if (i < 0) i = 0;
+    openBig(list[(i + d + list.length) % list.length].id);
+  }
+  document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && fsOwn) { fsOwn = false; closeBig(); } });
+
+  // Kolom ketik: tetap di atas keyboard HP, dan dinding layar diberi ruang di bawahnya.
+  const vv = window.visualViewport;
+  function kb() { const h = vv ? Math.max(0, window.innerHeight - vv.height - vv.offsetTop) : 0; root.style.setProperty('--kb', Math.round(h) + 'px'); }
+  if (vv) { vv.addEventListener('resize', kb); vv.addEventListener('scroll', kb); kb(); }
+  if (window.ResizeObserver && box) new ResizeObserver(() => root.style.setProperty('--boxh', (box.offsetHeight + 28) + 'px')).observe(box);
+
+  // ----- sambungan ke murid (PC yang membuka user.html) -----
+  function offline(s) {
+    s.ok = false; s.conn = null;
+    if (s.call) { try { s.call.close(); } catch (e) { } }
+    s.call = null; s.stream = null;
+    hide(s);
+  }
+  // Minta PC mengirim gambar level Maksimal (sama seperti pilihan 'Kualitas gambar murid' di guru.html): bitrate tinggi, resolusi tidak diturunkan.
+  const vqMax = (s) => { try { if (s.conn && s.conn.open) s.conn.send({ type: 'vq', l: 3 }); } catch (e) { } };
+  function take(call, id) {
+    const s = getS(id);
+    // hanya menerima: HP ini tidak mengirim gambar. Batas bandwidth video dinaikkan supaya PC tidak menurunkan resolusi.
+    const hiRes = (sdp) => {
+      try {
+        const L = String(sdp).split('\r\n'); let inV = false;
+        for (let i = 0; i < L.length; i++) {
+          if (L[i].indexOf('m=') === 0) inV = L[i].indexOf('m=video') === 0;
+          if (inV && L[i].indexOf('c=') === 0 && L[i + 1] && L[i + 1].indexOf('b=') !== 0) L.splice(i + 1, 0, 'b=AS:20000');
+          else if (inV && L[i].indexOf('b=AS:') === 0) L[i] = 'b=AS:20000';
+          if (inV && L[i].indexOf('a=fmtp:') === 0 && L[i].indexOf('x-google-') < 0 && L[i].indexOf('apt=') < 0) L[i] += ';x-google-start-bitrate=3000';
+        }
+        return L.join('\r\n');
+      } catch (e) { return sdp; }
+    };
+    call.answer(undefined, { sdpTransform: hiRes });
+    call.on('stream', (st) => { s.call = call; s.stream = st; show(s); [200, 1500, 4000].forEach((ms) => setTimeout(() => vqMax(s), ms)); });
+    call.on('close', () => { if (s.call && s.call !== call) return; s.call = null; s.stream = null; hide(s); });
+    call.on('error', () => { });
+  }
+  function accept(conn, id) {
+    const s = getS(id), old = s.conn;
+    s.conn = conn; s.ok = true;
+    [300, 1800, 4500].forEach((ms) => setTimeout(() => vqMax(s), ms));
+    if (old && old !== conn) { try { old.close(); } catch (e) { } }
+    paint();
+  }
+
+  function schedule(ms) { clearTimeout(timer); timer = setTimeout(() => { timer = null; start(); }, ms); }
+  function start() {
+    clearTimeout(timer); timer = null;
+    if (!on) return;
+    if (peer && !peer.destroyed && peer.open) return;
+    if (typeof Peer === 'undefined') { state = 'wait'; note = 'MEMUAT PEERJS...'; paint(); schedule(3000); return; }
+    if (peer) { peer._off = true; try { peer.destroy(); } catch (e) { } }
+    state = 'wait'; note = 'MENYAMBUNG...'; paint();
+    const p = new Peer(TIDS[idx], { config: ICE });
+    peer = p;
+    let opened = false;
+    const giveUp = (why) => { p._off = true; try { p.destroy(); } catch (e) { } state = 'wait'; note = why; paint(); schedule(4000); };
+    const to = setTimeout(() => { if (!opened && peer === p) giveUp('SERVER LAMBAT...'); }, 15000);
+    p.on('open', () => { opened = true; clearTimeout(to); state = 'open'; note = ''; paint(); });
+    p.on('disconnected', () => { if (opened && !p._off) setTimeout(() => { try { if (!p.destroyed) p.reconnect(); } catch (e) { } }, 1500); });
+    p.on('close', () => { if (peer === p && !p._off) { opened = false; state = 'wait'; note = 'TERPUTUS...'; paint(); schedule(3000); } });
+    p.on('error', (e) => {
+      if (e.type === 'peer-unavailable') return;
+      if (!opened) {
+        clearTimeout(to);
+        if (e.type === 'unavailable-id') {
+          p._off = true; try { p.destroy(); } catch (x) { }
+          idx = (idx + 1) % TIDS.length;
+          state = 'wait'; note = 'ALAMAT GURU PENUH...'; paint();
+          schedule(idx === 0 ? 6000 : 400);
+        } else giveUp('GAGAL (' + e.type + ')');
+        return;
+      }
+      if (['network', 'socket-error', 'socket-closed', 'server-error', 'disconnected'].indexOf(e.type) !== -1) {
+        setTimeout(() => { try { if (!p.destroyed) p.reconnect(); } catch (x) { } }, 2000);
+        return;
+      }
+      if (e.type === 'unavailable-id') giveUp('ALAMAT DIPAKAI LAIN');
+    });
+
+    p.on('connection', (conn) => {
+      const id = conn.peer;
+      if (!slotNum(id) || (conn.metadata && conn.metadata.lane)) { try { conn.close(); } catch (e) { } return; }   // jalur game tidak dipakai
+      let ok = false;
+      const t = setTimeout(() => { if (!ok) { try { conn.close(); } catch (e) { } } }, 8000);
+      conn.on('data', (d) => {
+        if (ok) return;
+        if (d && d.type === 'hello' && d.key === KUNCI) { ok = true; clearTimeout(t); accept(conn, id); }
+      });
+      conn.on('close', () => { clearTimeout(t); const s = S.get(id); if (s && s.conn === conn) offline(s); paint(); });
+      conn.on('error', () => { });
+    });
+
+    p.on('call', (call) => {
+      const id = call.peer;
+      if (!slotNum(id)) { try { call.close(); } catch (e) { } return; }
+      const go = (k) => {
+        const s = S.get(id);
+        if (s && s.ok) { take(call, id); return; }
+        if (k < 10) setTimeout(() => go(k + 1), 300); else { try { call.close(); } catch (e) { } }
+      };
+      go(0);
+    });
+  }
+
+  function stopAll() {
+    clearTimeout(timer); timer = null;
+    if (peer) { peer._off = true; try { peer.destroy(); } catch (e) { } }
+    peer = null; state = 'off'; note = '';
+    S.forEach((s) => { if (s.call) { try { s.call.close(); } catch (e) { } } s.call = null; s.stream = null; s.ok = false; s.conn = null; if (s.tile) { s.tile.remove(); s.tile = null; s.vid = null; } });
+    closeBig(); layout();
+  }
+
+  btn.addEventListener('click', () => { on = !on; save(); if (on) start(); else stopAll(); paint(); });
+
+  const watch = () => {
+    if (!on) return;
+    if (!timer && (!peer || peer.destroyed)) start();
+    else if (peer && peer.disconnected && !peer.destroyed) { try { peer.reconnect(); } catch (e) { } }
+  };
+  setInterval(watch, 3000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) watch(); });
+  window.addEventListener('pagehide', () => { try { if (peer) { peer._off = true; peer.destroy(); } } catch (e) { } });
+
+  paint();
+  if (on) start();
+})();
+</script>
+<script>
+(function () {
+  const a = document.getElementById('alive'), m = document.getElementById('miniBtn'), ed = document.getElementById('promptInput');
+  const roam = document.getElementById('roam'), star = document.getElementById('roamStar');
+  let raf = 0, dist = 0, last = 0, tAcc = 0, sx = 0, sy = 0, dx = 1, dy = 0;
+  const SPEED = 120, MARGIN = 20;
+
+  // Jalur: kiri -> kanan (atas), turun (kanan), kanan -> kiri (bawah), naik (kiri), lalu ulang terus.
+  function pos(d) {
+    const W = window.innerWidth, H = window.innerHeight, l = MARGIN, t = MARGIN + 6, r = W - MARGIN, b = H - MARGIN - 6;
+    const w = Math.max(40, r - l), h = Math.max(40, b - t), P = 2 * (w + h);
+    d = ((d % P) + P) % P;
+    if (d < w) return { x: l + d, y: t, dx: 1, dy: 0 };
+    d -= w; if (d < h) return { x: r, y: t + d, dx: 0, dy: 1 };
+    d -= h; if (d < w) return { x: r - d, y: b, dx: -1, dy: 0 };
+    d -= w; return { x: l, y: b - d, dx: 0, dy: -1 };
+  }
+  function colors() {
+    try {
+      if (typeof voiceOn !== 'undefined' && voiceOn && typeof voiceCol === 'function') return 'rgb(' + voiceCol(Math.random() * 0.12, 0.62).join(',') + ')';
+      if (typeof FX_COLORS !== 'undefined') return FX_COLORS[Math.floor(Math.random() * FX_COLORS.length)];
+    } catch (e) { }
+    return '#00f3ff';
+  }
+  function spark() {   // percikan bintang di belakang bintang (arah berlawanan dengan gerak), bisa diketuk
+    for (let i = 0; i < 2; i++) {
+      const back = 16 + Math.random() * 34, side = (Math.random() - 0.5) * 20;
+      const el = document.createElement('div'); el.className = 'rp';
+      el.style.left = (sx + (Math.random() - 0.5) * 4 - 17) + 'px'; el.style.top = (sy + (Math.random() - 0.5) * 4 - 17) + 'px';
+      el.style.setProperty('--dx', (-dx * back + (-dy) * side) + 'px');
+      el.style.setProperty('--dy', (-dy * back + dx * side) + 'px');
+      el.style.setProperty('--rot', ((Math.random() - 0.5) * 240) + 'deg');
+      el.style.setProperty('--c', colors());
+      el.appendChild(document.createElement('i'));
+      roam.appendChild(el); setTimeout(() => el.remove(), 1200);
+    }
+  }
+  function frame(now) {
+    const dt = Math.min(0.05, (now - last) / 1000 || 0); last = now;
+    dist += SPEED * dt;
+    const p = pos(dist); sx = p.x; sy = p.y; dx = p.dx; dy = p.dy;
+    star.style.transform = 'translate(' + sx.toFixed(1) + 'px,' + sy.toFixed(1) + 'px)';
+    tAcc += dt; if (tAcc >= 0.06) { tAcc = 0; spark(); }
+    raf = requestAnimationFrame(frame);
+  }
+  // salin warna suara supaya bintang ikut berubah warna saat dikte menyala
+  const VARS = ['--voice', '--voice-rgb', '--voice2-rgb', '--voice-soft'];
+  function sync() {
+    roam.classList.toggle('mic', a.classList.contains('mic'));
+    VARS.forEach((k) => { const v = a.style.getPropertyValue(k); if (v) roam.style.setProperty(k, v); });
+  }
+  new MutationObserver(sync).observe(a, { attributes: true, attributeFilter: ['class', 'style'] });
+
+  function shrink() {
+    a.classList.add('mini'); try { if (document.activeElement === ed) ed.blur(); } catch (x) { }   // dikte tetap jalan
+    roam.classList.add('on'); sync();
+    dist = 0; last = performance.now(); tAcc = 0; cancelAnimationFrame(raf); raf = requestAnimationFrame(frame);
+  }
+  function expand(e) {
+    if (e) { e.preventDefault(); e.stopPropagation(); }
+    cancelAnimationFrame(raf); raf = 0;
+    roam.classList.remove('on'); roam.querySelectorAll('.rp').forEach((n) => n.remove());
+    a.classList.remove('mini');
+    const sh = document.createElement('div');   // perisai singkat: ketukan susulan tidak boleh tembus ke layar PC di bawahnya
+    sh.style.cssText = 'position:fixed;inset:0;z-index:300;background:transparent'; document.body.appendChild(sh); setTimeout(() => sh.remove(), 400);
+    setTimeout(() => { try { ed.focus({ preventScroll: true }); } catch (x) { } }, 60);
+  }
+  m.addEventListener('click', (e) => { e.stopPropagation(); shrink(); });
+  // pointerdown (bukan click) supaya ketukan cepat pada bintang yang bergerak tetap kena; berlaku untuk bintang dan percikannya
+  roam.addEventListener('pointerdown', (e) => { if (e.target.closest('.rhit,.rp')) expand(e); });
+})();
+</script>
+</body>
+</html>
